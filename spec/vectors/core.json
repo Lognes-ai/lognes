@@ -1,0 +1,192 @@
+{
+  "genesis_prev_hash": "d1c7918fe466d3f79b545d12e0a38f9463fb4ba6eda969a760d0671a4151ebee",
+  "events": [
+    {
+      "log": "customer_184",
+      "seq": 1,
+      "event_id": "evt_1",
+      "actor_type": "human",
+      "actor_id": "m.devries",
+      "on_behalf_of": null,
+      "action": "policy.request",
+      "resource": "policy_2291",
+      "outcome": "requested",
+      "occurred_at": null,
+      "recorded_at": "2026-12-23T09:14:02.000Z",
+      "input_hash": null,
+      "output_hash": null,
+      "correlation_id": "pol_2291",
+      "details": null,
+      "reported_by": {
+        "key_id": "key_demo",
+        "name": "local",
+        "reporter_type": "code"
+      },
+      "prev_hash": "d1c7918fe466d3f79b545d12e0a38f9463fb4ba6eda969a760d0671a4151ebee",
+      "hash": "9a9de37db9ac985ca4be7d757c15c8822b7b548b8802657a95655e0c3552c5f3"
+    },
+    {
+      "log": "customer_184",
+      "seq": 2,
+      "event_id": "evt_2",
+      "actor_type": "agent",
+      "actor_id": "policy-agent",
+      "on_behalf_of": "m.devries",
+      "action": "policy.bind",
+      "resource": "policy_2291",
+      "outcome": "requested",
+      "occurred_at": null,
+      "recorded_at": "2026-12-23T09:14:03.000Z",
+      "input_hash": null,
+      "output_hash": null,
+      "correlation_id": "pol_2291",
+      "details": {
+        "amount_eur": 740
+      },
+      "reported_by": {
+        "key_id": "key_demo",
+        "name": "local",
+        "reporter_type": "code"
+      },
+      "prev_hash": "9a9de37db9ac985ca4be7d757c15c8822b7b548b8802657a95655e0c3552c5f3",
+      "hash": "b28cadc93d3d7ab1d9856d4a4686f9891906d912418293eda56df53a3e15a88e"
+    },
+    {
+      "log": "customer_184",
+      "seq": 3,
+      "event_id": "evt_3",
+      "actor_type": "human",
+      "actor_id": "s.bakker",
+      "on_behalf_of": null,
+      "action": "policy.approve",
+      "resource": "policy_2291",
+      "outcome": "approved",
+      "occurred_at": null,
+      "recorded_at": "2026-12-23T09:16:40.000Z",
+      "input_hash": null,
+      "output_hash": null,
+      "correlation_id": "pol_2291",
+      "details": null,
+      "reported_by": {
+        "key_id": "key_demo",
+        "name": "local",
+        "reporter_type": "code"
+      },
+      "prev_hash": "b28cadc93d3d7ab1d9856d4a4686f9891906d912418293eda56df53a3e15a88e",
+      "hash": "915bd6445e3b63da7d11a08cd344f56449790dacecb2f403f6071c4bdf27c87c"
+    }
+  ],
+  "tampered_chain": {
+    "events": [
+      {
+        "log": "customer_184",
+        "seq": 1,
+        "event_id": "evt_1",
+        "actor_type": "human",
+        "actor_id": "m.devries",
+        "on_behalf_of": null,
+        "action": "policy.request",
+        "resource": "policy_2291",
+        "outcome": "requested",
+        "occurred_at": null,
+        "recorded_at": "2026-12-23T09:14:02.000Z",
+        "input_hash": null,
+        "output_hash": null,
+        "correlation_id": "pol_2291",
+        "details": null,
+        "reported_by": {
+          "key_id": "key_demo",
+          "name": "local",
+          "reporter_type": "code"
+        },
+        "prev_hash": "d1c7918fe466d3f79b545d12e0a38f9463fb4ba6eda969a760d0671a4151ebee",
+        "hash": "9a9de37db9ac985ca4be7d757c15c8822b7b548b8802657a95655e0c3552c5f3"
+      },
+      {
+        "log": "customer_184",
+        "seq": 2,
+        "event_id": "evt_2",
+        "actor_type": "agent",
+        "actor_id": "policy-agent",
+        "on_behalf_of": "m.devries",
+        "action": "policy.bind",
+        "resource": "policy_2291",
+        "outcome": "requested",
+        "occurred_at": null,
+        "recorded_at": "2026-12-23T09:14:03.000Z",
+        "input_hash": null,
+        "output_hash": null,
+        "correlation_id": "pol_2291",
+        "details": {
+          "amount_eur": 470
+        },
+        "reported_by": {
+          "key_id": "key_demo",
+          "name": "local",
+          "reporter_type": "code"
+        },
+        "prev_hash": "9a9de37db9ac985ca4be7d757c15c8822b7b548b8802657a95655e0c3552c5f3",
+        "hash": "b28cadc93d3d7ab1d9856d4a4686f9891906d912418293eda56df53a3e15a88e"
+      },
+      {
+        "log": "customer_184",
+        "seq": 3,
+        "event_id": "evt_3",
+        "actor_type": "human",
+        "actor_id": "s.bakker",
+        "on_behalf_of": null,
+        "action": "policy.approve",
+        "resource": "policy_2291",
+        "outcome": "approved",
+        "occurred_at": null,
+        "recorded_at": "2026-12-23T09:16:40.000Z",
+        "input_hash": null,
+        "output_hash": null,
+        "correlation_id": "pol_2291",
+        "details": null,
+        "reported_by": {
+          "key_id": "key_demo",
+          "name": "local",
+          "reporter_type": "code"
+        },
+        "prev_hash": "b28cadc93d3d7ab1d9856d4a4686f9891906d912418293eda56df53a3e15a88e",
+        "hash": "915bd6445e3b63da7d11a08cd344f56449790dacecb2f403f6071c4bdf27c87c"
+      }
+    ],
+    "broken_at": 2
+  },
+  "merkle": {
+    "empty_root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "leaves": [
+      {
+        "log": "customer_184",
+        "to_seq": 3,
+        "head_hash": "915bd6445e3b63da7d11a08cd344f56449790dacecb2f403f6071c4bdf27c87c"
+      },
+      {
+        "log": "customer_200",
+        "to_seq": 1,
+        "head_hash": "9a9de37db9ac985ca4be7d757c15c8822b7b548b8802657a95655e0c3552c5f3"
+      }
+    ],
+    "root": "126577c1b63fe948f450a8f5116acf022d2eb36147552dcd855b5034ba265b11",
+    "proof_customer_184": [
+      {
+        "side": "right",
+        "hash": "907c56c232cb28d3fe1f7bb83ad2f98648cf9f728bd801ed3722348d076b0d3d"
+      }
+    ]
+  },
+  "seal": {
+    "body": {
+      "seal_number": 1,
+      "sealed_at": "2026-12-23T10:00:00.000Z",
+      "merkle_root": "126577c1b63fe948f450a8f5116acf022d2eb36147552dcd855b5034ba265b11",
+      "entry_count": 2,
+      "prev_seal_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "hash": "cff9a70bc675ca489decd242dafccbd1311a8f9ae8f58ec2848d539dfd5529c8",
+    "public_key": "0435e9a42b95d549d98352ba82d17d11ce5340bcf818467157817c4d70594d019ffb58a085d34fcd8fd84d43ea832a50c619254b7ad27ad8a9e312f55ae2c4ce74",
+    "signature": "8dbe0d99b0789d2faa7808e6bf53cdd899a648d9a82ae6324a71f4bc5564773c970db05866c07d11361cf5a726b067e6d6e2ca3bddc4a4383e841c20ccbf844a"
+  }
+}

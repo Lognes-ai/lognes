@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lognes-ai"
+version = "0.1.0"
+description = "See who did what. Human or AI agent. You run the agents. We keep the record. Tamper-evident audit log for software and AI agents."
+requires-python = ">=3.10"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+keywords = ["tamper-evident audit log", "audit log", "AI agent actions", "MCP", "EU", "log_action", "verify_chain"]
+
+[project.urls]
+Homepage = "https://lognes.ai"
+Documentation = "https://lognes.ai/docs/sdk"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,17 @@
+{
+  "name": "@lognes/spec",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs",
+    "vectors": "tsx write-vectors.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16"
+  }
+}

@@ -1,0 +1,409 @@
+openapi: 3.1.0
+info:
+  title: Lognes API
+  version: 1.0.0
+  summary: See who did what. Human or AI agent.
+  description: |
+    You run the agents. We keep the record.
+    Lognes is an independent, EU-hosted, tamper-evident audit log for software and AI agents.
+    The API has two product calls: log_action and verify_chain.
+servers:
+  - url: https://api.lognes.ai
+    description: Hosted API. Keys are not open yet.
+  - url: http://localhost:8787
+    description: Local development
+security:
+  - bearerKey: []
+paths:
+  /v1/actions:
+    post:
+      operationId: log_action
+      summary: Append one line to a log
+      description: Writes who did what, for whom, when, and with what outcome. The same event_id sent again returns the first receipt and writes nothing. A plan that has reached its monthly event limit returns 403 with code event_limit and writes nothing.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LogActionRequest"
+            example:
+              log: customer_184
+              actor_type: agent
+              actor_id: policy-agent
+              on_behalf_of: m.devries
+              action: policy.bind
+              resource: policy_2291
+              outcome: executed
+              correlation_id: pol_2291
+      responses:
+        "200":
+          description: Receipt for the stored line
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Receipt"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+  /v1/chain/verify:
+    get:
+      operationId: verify_chain
+      summary: Recompute one log and report whether every line still matches
+      parameters:
+        - $ref: "#/components/parameters/Log"
+        - name: from_seq
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+        - name: to_seq
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Verification report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyReport"
+        "401":
+          $ref: "#/components/responses/Error"
+  /v1/events:
+    get:
+      operationId: search_events
+      summary: Search events in the key's project
+      parameters:
+        - $ref: "#/components/parameters/Log"
+        - name: actor_id
+          in: query
+          schema: { type: string }
+        - name: action
+          in: query
+          schema: { type: string }
+        - name: resource
+          in: query
+          schema: { type: string }
+        - name: outcome
+          in: query
+          schema:
+            $ref: "#/components/schemas/Outcome"
+        - name: correlation_id
+          in: query
+          schema: { type: string }
+        - name: from
+          in: query
+          schema: { type: string, format: date-time }
+        - name: to
+          in: query
+          schema: { type: string, format: date-time }
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      responses:
+        "200":
+          description: A page of events
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventPage"
+  /v1/events/{event_id}:
+    get:
+      operationId: get_event
+      summary: One event, with its seal proof when sealed
+      parameters:
+        - name: event_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: The event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Event"
+        "404":
+          $ref: "#/components/responses/Error"
+  /v1/export:
+    get:
+      operationId: export_log
+      summary: Export CSV, JSON, or a proof bundle
+      parameters:
+        - $ref: "#/components/parameters/Log"
+        - name: format
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [csv, json, bundle]
+      responses:
+        "200":
+          description: The export
+  /v1/read-links:
+    post:
+      operationId: create_read_link
+      summary: Create a read-only link for one log
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [log]
+              properties:
+                log: { type: string }
+                expires_at: { type: string, format: date-time }
+      responses:
+        "200":
+          description: The link, including the token shown once
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReadLinkCreated"
+  /v1/read-links/{id}:
+    delete:
+      operationId: revoke_read_link
+      summary: Revoke a read-only link
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: The link is revoked
+  /v1/read/{token}/events:
+    get:
+      operationId: read_link_events
+      security: []
+      summary: Events for a read-only link
+      parameters:
+        - $ref: "#/components/parameters/Token"
+      responses:
+        "200":
+          description: The log visible to this link
+        "404":
+          $ref: "#/components/responses/Error"
+  /v1/read/{token}/verify:
+    get:
+      operationId: read_link_verify
+      security: []
+      summary: Verification material for a read-only link
+      parameters:
+        - $ref: "#/components/parameters/Token"
+      responses:
+        "200":
+          description: Events, seals, and proofs for browser verification
+  /v1/sandbox:
+    post:
+      operationId: create_sandbox
+      security: []
+      summary: Sign an agent up with a test key and a claim link
+      responses:
+        "200":
+          description: A test key, a claim link, and the next steps. After the human claims the project, the same key stays on the Free plan.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Sandbox"
+  /mcp:
+    post:
+      operationId: mcp
+      summary: MCP endpoint with log_action and verify_chain
+      servers:
+        - url: https://mcp.lognes.ai
+      responses:
+        "200":
+          description: MCP JSON-RPC response
+  /mcp/server-card:
+    get:
+      operationId: mcp_server_card
+      security: []
+      summary: Public MCP Server Card for pre-connection discovery
+      servers:
+        - url: https://mcp.lognes.ai
+        - url: http://localhost:8787
+      responses:
+        "200":
+          description: MCP Server Card. Hosted keys are open.
+  /openapi.json:
+    get:
+      operationId: openapi
+      security: []
+      summary: This specification as JSON
+      responses:
+        "200":
+          description: OpenAPI document
+  /.well-known/lognes-keys.json:
+    get:
+      operationId: signing_keys
+      security: []
+      summary: Public signing keys
+      responses:
+        "200":
+          description: Current and previous ES256 (ECDSA P-256) public keys
+components:
+  securitySchemes:
+    bearerKey:
+      type: http
+      scheme: bearer
+      description: Keys look like lg_test_… and lg_live_….
+  parameters:
+    Log:
+      name: log
+      in: query
+      schema:
+        type: string
+        default: default
+    Token:
+      name: token
+      in: path
+      required: true
+      schema: { type: string }
+  responses:
+    Error:
+      description: JSON error with a stable code and an instruction in message
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    ActorType:
+      type: string
+      enum: [human, agent, system]
+    Outcome:
+      type: string
+      enum: [requested, executed, failed, denied, approved, rejected]
+    ReporterType:
+      type: string
+      enum: [code, agent]
+    LogActionRequest:
+      type: object
+      additionalProperties: false
+      required: [actor_type, actor_id, action, resource, outcome]
+      properties:
+        log: { type: string, default: default, minLength: 1, maxLength: 256 }
+        event_id: { type: string, minLength: 1, maxLength: 256 }
+        actor_type: { $ref: "#/components/schemas/ActorType" }
+        actor_id: { type: string, minLength: 1, maxLength: 256 }
+        on_behalf_of: { type: string, minLength: 1, maxLength: 256 }
+        action: { type: string, minLength: 1, maxLength: 256 }
+        resource: { type: string, minLength: 1, maxLength: 256 }
+        outcome: { $ref: "#/components/schemas/Outcome" }
+        occurred_at: { type: string, format: date-time }
+        input_hash: { type: string, pattern: "^[0-9a-f]{64}$" }
+        output_hash: { type: string, pattern: "^[0-9a-f]{64}$" }
+        correlation_id: { type: string, minLength: 1, maxLength: 256 }
+        details:
+          type: object
+          additionalProperties:
+            oneOf:
+              - { type: string }
+              - { type: boolean }
+              - { type: integer }
+    Receipt:
+      type: object
+      required: [event_id, log, seq, recorded_at, hash, sealed]
+      properties:
+        event_id: { type: string }
+        log: { type: string }
+        seq: { type: integer }
+        recorded_at: { type: string, format: date-time }
+        hash: { type: string }
+        sealed: { type: boolean }
+    ReportedBy:
+      type: object
+      required: [key_id, name, reporter_type]
+      properties:
+        key_id: { type: string }
+        name: { type: string }
+        reporter_type: { $ref: "#/components/schemas/ReporterType" }
+    Event:
+      type: object
+      required:
+        - log
+        - seq
+        - event_id
+        - actor_type
+        - actor_id
+        - action
+        - resource
+        - outcome
+        - recorded_at
+        - reported_by
+        - prev_hash
+        - hash
+        - sealed
+      properties:
+        log: { type: string }
+        seq: { type: integer }
+        event_id: { type: string }
+        actor_type: { $ref: "#/components/schemas/ActorType" }
+        actor_id: { type: string }
+        on_behalf_of: { type: [string, "null"] }
+        action: { type: string }
+        resource: { type: string }
+        outcome: { $ref: "#/components/schemas/Outcome" }
+        occurred_at: { type: [string, "null"] }
+        recorded_at: { type: string }
+        input_hash: { type: [string, "null"] }
+        output_hash: { type: [string, "null"] }
+        correlation_id: { type: [string, "null"] }
+        details: { type: [object, "null"] }
+        reported_by: { $ref: "#/components/schemas/ReportedBy" }
+        prev_hash: { type: string }
+        hash: { type: string }
+        sealed: { type: boolean }
+    VerifyReport:
+      type: object
+      required: [log, intact, sealed_through, unsealed, warning]
+      properties:
+        log: { type: string }
+        intact: { type: boolean }
+        broken_at: { type: [integer, "null"] }
+        sealed_through: { type: integer }
+        unsealed: { type: integer }
+        warning: { type: [string, "null"] }
+    EventPage:
+      type: object
+      properties:
+        events:
+          type: array
+          items:
+            $ref: "#/components/schemas/Event"
+        next_cursor: { type: [string, "null"] }
+    ReadLinkCreated:
+      type: object
+      properties:
+        id: { type: string }
+        log: { type: string }
+        url: { type: string }
+        token: { type: string }
+        expires_at: { type: [string, "null"] }
+    Sandbox:
+      type: object
+      properties:
+        key: { type: string }
+        claim_url: { type: string }
+        expires_at: { type: string }
+        event_limit: { type: integer }
+        mcp_url: { type: string }
+        next:
+          type: array
+          items: { type: string }
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }

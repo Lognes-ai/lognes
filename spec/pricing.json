@@ -1,0 +1,62 @@
+{
+  "currency": "EUR",
+  "billing": "per_company_per_month",
+  "unlimited_teammates": true,
+  "vat_note": "Prices exclude VAT.",
+  "over_limit": "reject",
+  "over_limit_note": "When a plan reaches its event limit, Lognes rejects the write. The line is not dropped.",
+  "sandbox": {
+    "events": 100,
+    "retention_days": 7
+  },
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "eur_per_month": 0,
+      "events_per_month": 25000,
+      "retention_days": 30,
+      "summary": "To try it.",
+      "features": [
+        "25,000 events per month",
+        "30-day retention",
+        "MCP and REST",
+        "Read-only link for your customer",
+        "CSV, JSON, and proof bundle export",
+        "Unlimited teammates"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "eur_per_month": 49,
+      "events_per_month": 100000,
+      "retention_days": 365,
+      "summary": "For teams with agents in production.",
+      "features": [
+        "100,000 events per month",
+        "1-year retention",
+        "MCP and REST",
+        "Read-only link for your customer",
+        "CSV, JSON, and proof bundle export",
+        "Unlimited teammates"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "eur_per_month": 199,
+      "events_per_month": 1000000,
+      "retention_days": 2555,
+      "summary": "For audits and long retention.",
+      "features": [
+        "1,000,000 events per month",
+        "7-year retention",
+        "MCP and REST",
+        "Read-only link for your customer",
+        "CSV, JSON, and proof bundle export",
+        "Unlimited teammates"
+      ]
+    }
+  ]
+}

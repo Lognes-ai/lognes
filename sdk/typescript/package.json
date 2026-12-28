@@ -1,0 +1,47 @@
+{
+  "name": "lognes-ai",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "See who did what. Human or AI agent. You run the agents. We keep the record. Tamper-evident audit log for software and AI agents.",
+  "keywords": [
+    "tamper-evident audit log",
+    "audit log",
+    "AI agent actions",
+    "MCP",
+    "EU",
+    "log_action",
+    "verify_chain"
+  ],
+  "homepage": "https://lognes.ai",
+  "mcpName": "ai.lognes/audit-log",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "lognes": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "build": "node build.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@lognes/core": "*",
+    "esbuild": "0.28.2"
+  }
+}
