@@ -1,7 +1,7 @@
 {
   "currency": "EUR",
   "billing": "per_company_per_month",
-  "unlimited_teammates": true,
+  "unlimited_teammates": false,
   "vat_note": "Prices exclude VAT.",
   "over_limit": "reject",
   "over_limit_note": "When a plan reaches its event limit, Lognes rejects the write. The line is not dropped.",
@@ -23,7 +23,7 @@
         "MCP and REST",
         "Read-only link for your customer",
         "CSV, JSON, and proof bundle export",
-        "Unlimited teammates"
+        "One owner account"
       ]
     },
     {
@@ -39,7 +39,7 @@
         "MCP and REST",
         "Read-only link for your customer",
         "CSV, JSON, and proof bundle export",
-        "Unlimited teammates"
+        "One owner account"
       ]
     },
     {
@@ -55,7 +55,7 @@
         "MCP and REST",
         "Read-only link for your customer",
         "CSV, JSON, and proof bundle export",
-        "Unlimited teammates"
+        "One owner account"
       ]
     }
   ]

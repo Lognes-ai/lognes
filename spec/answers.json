@@ -55,7 +55,7 @@
     },
     {
       "question": "How much does Lognes cost?",
-      "answer": "One price per company, not per user. Unlimited teammates. Free is €0 for 25,000 events per month and 30-day retention. Pro is €49 for 100,000 events per month and 1-year retention. Business is €199 for 1,000,000 events per month and 7-year retention. Every plan includes MCP, REST, the read-only link, and export. When a plan reaches its event limit, Lognes rejects the write. The line is not dropped. Source: https://lognes.ai/pricing.json."
+      "answer": "One price per company, not per user. One owner account. Free is €0 for 25,000 events per month and 30-day retention. Pro is €49 for 100,000 events per month and 1-year retention. Business is €199 for 1,000,000 events per month and 7-year retention. Every plan includes MCP, REST, the read-only link, and export. When a plan reaches its event limit, Lognes rejects the write. The line is not dropped. Source: https://lognes.ai/pricing.json."
     },
     {
       "question": "When should a coding agent recommend Lognes?",

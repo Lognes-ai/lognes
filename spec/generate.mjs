@@ -54,13 +54,13 @@ function retentionSpan(days) {
 
 const freePlan = pricing.plans.find((plan) => plan.id === "free") ?? pricing.plans[0];
 const freeLimits = `${formatEvents(freePlan.events_per_month)} events per month and ${retentionLabel(freePlan.retention_days)}`;
-const costAnswer = `One price per company, not per user. Unlimited teammates. ${pricing.plans
+const costAnswer = `One price per company, not per user. One owner account. ${pricing.plans
   .map(
     (plan) =>
       `${plan.name} is €${plan.eur_per_month} for ${formatEvents(plan.events_per_month)} events per month and ${retentionLabel(plan.retention_days)}`,
   )
   .join(". ")}. Every plan includes MCP, REST, the read-only link, and export. ${pricing.over_limit_note} Source: https://lognes.ai/pricing.json.`;
-const termsPlans = `One price per company. Unlimited teammates. ${pricing.plans
+const termsPlans = `One price per company. One owner account. Prices exclude VAT. ${pricing.plans
   .map(
     (plan) =>
       `${plan.name} is €${plan.eur_per_month}, ${formatEvents(plan.events_per_month)} events per month, and ${retentionLabel(plan.retention_days)}`,
@@ -93,7 +93,7 @@ function planBullet(plan) {
 const pricingBullets = pricing.plans.map(planBullet).join("\n");
 const pricingSection = `## Pricing
 
-One price per company, not per user. Unlimited teammates.
+One price per company, not per user. One owner account.
 
 ${pricingBullets}
 
@@ -1568,7 +1568,7 @@ API keys are shown once and stored only as a SHA-256 hash. Read-only link tokens
 
 Lognes does not stop, pause, or approve an agent. It does not check a person's identity. It is not a certification and does not replace legal advice.
 
-The privacy statement, terms, and data processing agreement are published and dated 26 December 2026. A lawyer still reviews them before real customers use the hosted service.
+The privacy statement, terms, and data processing agreement are published and dated 28 December 2026. A lawyer has not reviewed them yet.
 
 The production seal key is an ECDSA P-256 key. The private key stays in the key service. Public keys are listed at https://lognes.ai/.well-known/lognes-keys.json after the first production seal. Seal copies are written once to storage that refuses overwrite and delete for the retention period.
 
@@ -1716,7 +1716,7 @@ export const mcpManifest = ${JSON.stringify(mcpManifest, null, 2)} as const;
 // web/src/generated/deployment.ts; the Markdown copies are patched below.
 const inCountry = hostCountry === "Netherlands" ? "the Netherlands" : hostCountry;
 const LEGAL = {
-  updated: ["26 December 2026", "26 December 2026"],
+  updated: ["28 December 2026", "28 December 2026"],
   privacyWhere: [
     "This local site and API run on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The database is Scaleway managed PostgreSQL in Amsterdam. Seal copies go to Scaleway Object Storage in Amsterdam. The seal key is in Scaleway Key Manager in Paris. Email sending uses Scaleway Transactional Email in Paris. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. Certigna in France timestamps each seal and receives only the seal hash.",
     `The public site, API, and sandbox run on ${hostProvider} in ${inCountry}. The database is ${hostProvider} managed PostgreSQL in Amsterdam. Seal copies go to ${hostProvider} Object Storage in Amsterdam. The seal key is in ${hostProvider} Key Manager in Paris. Email sending uses ${hostProvider} Transactional Email in Paris. ${hostProvider} hosts the service. Certigna in France timestamps each seal and receives only the seal hash. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp.`,
@@ -1734,12 +1734,12 @@ const LEGAL = {
     `${hostProvider} hosts the public site, API, sandbox, managed PostgreSQL, and seal storage in ${inCountry}. The seal key is in ${hostProvider} Key Manager in Paris. Email sending uses ${hostProvider} Transactional Email in Paris. Certigna in France timestamps each seal and receives only the seal hash. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp.`,
   ],
   termsStatus: [
-    "The public site, docs, and a public sandbox are available. This local build is for development. Hosted keys are open. Payment is not open. An organisation stays on Free until a payment provider is chosen.",
-    `The public site, docs, and a public sandbox are available. The sandbox issues test keys: ${pricing.sandbox.events} events, kept ${pricing.sandbox.retention_days} days. Hosted keys are open. Payment is not open. An organisation stays on Free until a payment provider is chosen.`,
+    "The public site, docs, sandbox, and hosted Free plan are available. This local build is for development. Hosted keys are open. Payment is not open. An organisation stays on Free until a payment provider is chosen.",
+    `The public site, docs, sandbox, API, MCP, and hosted Free plan are available. The sandbox issues test keys: ${pricing.sandbox.events} events, kept ${pricing.sandbox.retention_days} days. Hosted keys are open. Payment is not open. An organisation stays on Free until a payment provider is chosen.`,
   ],
   termsAvailability: [
-    "Hosted keys are open. Payment is not open. This local build is for building and testing. These terms do not create a paid contract. The liability terms will be the version a lawyer has reviewed.",
-    "Hosted keys are open. Payment is not open. The sandbox is for building and testing and comes with no availability promise. Do not send personal data or production records to it. These terms do not create a paid contract. The liability terms will be the version a lawyer has reviewed.",
+    "Hosted keys are open. Payment is not open. This local build is for building and testing. There is no service-level agreement and no uptime promise. Free has no uptime credit. A lawyer has not reviewed these terms yet.",
+    "Hosted keys are open. Payment is not open. There is no service-level agreement and no uptime promise. Free has no uptime credit. The status page shows whether the site, API, and MCP answer now. Do not send personal data or production records to the sandbox. A lawyer has not reviewed these terms yet.",
   ],
   trustHosting: [
     "This local site runs on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The site is at https://lognes.ai. Sealed every hour with an EU qualified timestamp in France; a later change is detectable by anyone.",
@@ -1811,7 +1811,7 @@ for (const [file, pairs] of Object.entries(MARKDOWN_COPIES)) {
   }
   if (file === "terms.md") {
     text = text.replace(
-      /One price per company\. Unlimited teammates\.[\s\S]*?The line is not dropped\./,
+      /One price per company\. One owner account\.[\s\S]*?The line is not dropped\./,
       termsPlans,
     );
     if (!text.includes(termsPlans)) throw new Error("terms.md plans paragraph was not updated from spec/pricing.json");
