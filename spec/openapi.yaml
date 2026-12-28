@@ -2,8 +2,9 @@ openapi: 3.1.0
 info:
   title: Lognes API
   version: 1.0.0
-  summary: See who did what. Human or AI agent.
+  summary: Everyone can build software with AI. Lognes is the layer that keeps the record and lets a customer check it.
   description: |
+    See who did what. Human or AI agent.
     You run the agents. We keep the record.
     Lognes is an independent, EU-hosted, tamper-evident audit log for software and AI agents.
     The API has two product calls: log_action and verify_chain.
@@ -211,7 +212,7 @@ paths:
       summary: Sign an agent up with a test key and a claim link
       responses:
         "200":
-          description: A test key, a claim link, and the next steps. After the human claims the project, the same key stays on the Free plan.
+          description: A test key, a claim link, and the next steps. After the human claims the project, the same key stays on the Free plan, still as a test key. For real customer data the human creates a live key in the dashboard under Keys.
           content:
             application/json:
               schema:

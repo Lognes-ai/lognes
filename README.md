@@ -1,6 +1,6 @@
 # Lognes.ai
 
-Lognes is an independent, EU-hosted, tamper-evident audit log for software and AI agents.
+Everyone can build software with AI. Lognes is the layer that keeps the record and lets a customer check it. See who did what. Human or AI agent. You run the agents. We keep the record. Lognes is an independent, EU-hosted, tamper-evident audit log for software and AI agents.
 
 See who did what. Human or AI agent. You run the agents. We keep the record.
 

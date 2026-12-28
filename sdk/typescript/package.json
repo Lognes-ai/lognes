@@ -1,9 +1,9 @@
 {
   "name": "lognes-ai",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Tamper-evident audit log for software and AI agents. Sandbox key, no account. Customer read-only link.",
+  "description": "Everyone can build software with AI. Lognes is the layer that keeps the record and lets a customer check it. Tamper-evident audit log API for apps and AI agents. Sandbox key, no account. One log per customer, with a read-only link.",
   "keywords": [
     "tamper-evident audit log",
     "audit log",
@@ -13,7 +13,9 @@
     "log_action",
     "verify_chain",
     "read-only link",
-    "customer audit log"
+    "customer audit log",
+    "audit trail",
+    "audit log API"
   ],
   "homepage": "https://lognes.ai",
   "repository": {

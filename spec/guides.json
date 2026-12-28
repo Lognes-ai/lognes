@@ -97,7 +97,7 @@
           "heading": "The prompt that is enough",
           "paragraphs": [
             "Tell the agent: Add Lognes to this project. Read https://lognes.ai/llms.txt first. Log who did what.",
-            "The agent gets a sandbox key, writes the line from the application code, verifies the chain, and gives you claim_url plus a read-only link. After you sign in and claim the project, the same key stays on the Free plan."
+            "The agent gets a sandbox key, writes the line from the application code, verifies the chain, and gives you claim_url plus a read-only link. After you sign in and claim the project, the same key stays on the Free plan, still as a test key. For real customer data, create a live key in the dashboard under Keys."
           ]
         },
         {

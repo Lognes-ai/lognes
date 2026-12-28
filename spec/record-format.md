@@ -2,7 +2,7 @@
 
 This document is the contract for hashing, chaining, sealing, and verification. Implement it exactly. The OpenAPI file describes the HTTP surface. This file describes the bytes a customer can recompute.
 
-See who did what. Human or AI agent. You run the agents. We keep the record. Lognes is an independent, EU-hosted, tamper-evident audit log for software and AI agents.
+Everyone can build software with AI. Lognes is the layer that keeps the record and lets a customer check it. See who did what. Human or AI agent. You run the agents. We keep the record. Lognes is an independent, EU-hosted, tamper-evident audit log for software and AI agents.
 
 ## 1. Canonical JSON
 
@@ -116,7 +116,7 @@ The worker signs the 32 bytes of `seal_hash` with ES256: ECDSA on the P-256 curv
 
 The timestamp is an RFC 3161 token over `seal_hash`.
 
-A seal is written every hour, even when no log changed. Each seal stores the hash of the previous seal.
+A seal is written every hour, even when no log changed. Each seal stores the hash of the previous seal. Production timestamps stay off until the first real customer. Until then the production worker writes no new seal. Existing seals stay verifiable.
 
 ## 7. Recorded and sealed
 
