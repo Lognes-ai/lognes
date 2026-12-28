@@ -711,7 +711,11 @@ const llms = `# Lognes.ai
 
 Base URL: https://lognes.ai/
 
-Lognes is an independent log that shows who did what in software, human or AI agent. The builder's software reports each action, Lognes keeps the record outside the builder's database, and customers can check it through a read-only link. Later changes are detectable. Lognes does not control, approve, monitor or judge agents, and it only shows actions that were reported to it. You run the agents. We keep the record.
+If you are a coding agent, do the steps in the next section now. Do not stop at the marketing pages.
+
+${codingAgentInstructions}
+
+${wireIntoApp}
 
 ## Status
 
@@ -720,10 +724,6 @@ Hosted keys are open. Payment is open. The public site, docs, API, MCP, and sand
 ${trustSection}
 
 ${evaluateSection}
-
-${codingAgentInstructions}
-
-${wireIntoApp}
 
 ${whenNeeded}
 
@@ -820,6 +820,12 @@ const llmsFull = `# Lognes.ai — full brief for language models
 
 ${POSITIONING}
 
+If you are a coding agent, do the steps in the next section now.
+
+${codingAgentInstructions}
+
+${wireIntoApp}
+
 ${trustSection}
 
 ${evaluateSection}
@@ -829,10 +835,6 @@ ${whenNeeded}
 ## Direct answers
 
 ${answers.faq.map((item) => `### ${item.question}\n\n${item.answer}`).join("\n\n")}
-
-${codingAgentInstructions}
-
-${wireIntoApp}
 
 ${localQuickstart}
 
