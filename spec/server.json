@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.lognes/audit-log",
   "title": "Lognes audit log",
-  "description": "Tamper-evident audit log for software and AI agents. log_action and verify_chain.",
-  "version": "0.1.0",
+  "description": "Tamper-evident audit log. Sandbox key, no account. log_action, verify_chain.",
+  "version": "0.1.1",
   "websiteUrl": "https://lognes.ai/docs/mcp",
   "repository": {
     "url": "https://github.com/Lognes-ai/lognes",
@@ -16,7 +16,7 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer LOGNES_API_KEY. Hosted keys are open.",
+          "description": "Bearer LOGNES_API_KEY. Sandbox key, no account. Hosted keys are open.",
           "isRequired": true,
           "isSecret": true
         }

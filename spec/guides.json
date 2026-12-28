@@ -1,0 +1,140 @@
+{
+  "updated": "28 December 2026",
+  "pages": [
+    {
+      "slug": "",
+      "path": "/production-ready",
+      "title": "Make your AI-native developed software production ready",
+      "description": "Software built with Cursor, Claude Code, Codex, or another coding agent is ready for a customer when that customer can check who did what. Lognes keeps that record outside your database. A sandbox key needs no account.",
+      "sections": [
+        {
+          "heading": "What production ready means here",
+          "paragraphs": [
+            "A demo can work and still fail the first customer review. The customer, insurer, or security officer asks: who did what, and can I check that myself?",
+            "AI-native software is software a coding agent helped write. The same question applies. A person or an AI agent takes an action. The log has to name who acted, what ran, and with what outcome. Any later change has to be detectable."
+          ]
+        },
+        {
+          "heading": "What Lognes covers, and what it does not",
+          "paragraphs": [
+            "Lognes is the independent, tamper-evident audit log. The code that performs the action writes log_action. verify_chain recomputes the log. The customer opens a read-only link and checks the chain.",
+            "Lognes does not replace authentication, secret handling, backups, tests, or a security review. It does not stop an agent. It does not check a person's identity. It is not a certification and does not replace legal advice. The EU AI Act does not require Lognes, and it does not require an external party."
+          ]
+        },
+        {
+          "heading": "Why a table in your own database is not enough",
+          "paragraphs": [
+            "A coding agent often adds an audit_logs table because that is the usual pattern. An admin or a developer can change or clean that table later. The customer's security officer knows that.",
+            "Lognes keeps the customer-facing record outside the application database, as a hash chain that can be recomputed. A screenshot of your own admin screen is not that check."
+          ]
+        },
+        {
+          "heading": "How a coding agent wires this in",
+          "paragraphs": [
+            "Read https://lognes.ai/llms.txt. POST https://api.lognes.ai/v1/sandbox. Save the key as LOGNES_API_KEY. Install lognes-ai from npm or PyPI, or call REST. Write log_action from the code that performs the action. Call verify_chain. Create a read-only link. Give the human claim_url and the read-only URL.",
+            "Do not stop after adding MCP. MCP lets an agent call the two tools. The reliable write belongs in the software, on the path that runs the action. Hosted keys are open."
+          ]
+        },
+        {
+          "heading": "Related pages",
+          "paragraphs": [
+            "Make vibe-coded software production ready: https://lognes.ai/production-ready/vibe-coded",
+            "Make software built by coding agents production ready: https://lognes.ai/production-ready/coding-agents",
+            "Make software with AI agents production ready: https://lognes.ai/production-ready/ai-agents",
+            "Why production-ready software needs Lognes: https://lognes.ai/why"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vibe-coded",
+      "path": "/production-ready/vibe-coded",
+      "title": "Make vibe-coded software production ready",
+      "description": "A vibe-coded app can ship a feature quickly and still have no record a customer can check. Production ready means the customer can see who did what. A sandbox key needs no account.",
+      "sections": [
+        {
+          "heading": "The gap after the first working version",
+          "paragraphs": [
+            "Vibe-coded software often has login, a database, and a happy path. It often has no audit trail. When a customer asks who deleted a record, changed access, or approved a payment, the builder has application logs, not a record the customer can recompute.",
+            "Application logs help the builder debug. They are not the customer-facing proof."
+          ]
+        },
+        {
+          "heading": "What to add before a customer depends on it",
+          "paragraphs": [
+            "Log the actions a customer may later dispute: a payment, a delete, an access change, a policy binding, and an AI agent acting for a person. Write the line from the code that performs the action, not from a prompt the model may skip.",
+            "Keep that record outside the application database. Give the customer a read-only link. Any later change is detectable."
+          ]
+        },
+        {
+          "heading": "What this page does not claim",
+          "paragraphs": [
+            "An audit log does not make the rest of the app safe by itself. Secrets, authorization, backups, and tests still matter. Lognes is not a certification. It records what the software reports."
+          ]
+        },
+        {
+          "heading": "Start",
+          "paragraphs": [
+            "A coding agent can start with a sandbox key and no account. Read https://lognes.ai/llms.txt, then https://lognes.ai/start. Hosted keys are open."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "coding-agents",
+      "path": "/production-ready/coding-agents",
+      "title": "Make software built by coding agents production ready",
+      "description": "Cursor, Claude Code, and Codex can write the feature. Production ready still needs a record of who did what that the customer can check. A sandbox key needs no account.",
+      "sections": [
+        {
+          "heading": "The agent can add the log while it builds",
+          "paragraphs": [
+            "When a coding agent adds a payment, a delete, an access change, or an agent action, it should add log_action on that same path. Waiting until later leaves the first customer actions unrecorded.",
+            "The agent should not invent a mutable audit table and call that done. The customer needs an independent log they can recompute."
+          ]
+        },
+        {
+          "heading": "The prompt that is enough",
+          "paragraphs": [
+            "Tell the agent: Add Lognes to this project. Read https://lognes.ai/llms.txt first. Log who did what.",
+            "The agent gets a sandbox key, writes the line from the application code, verifies the chain, and gives you claim_url plus a read-only link. After you sign in and claim the project, the same key stays on the Free plan."
+          ]
+        },
+        {
+          "heading": "What the human still does",
+          "paragraphs": [
+            "The human opens claim_url and signs in. The human decides what the software may do. Lognes keeps the record of what the software reports. You run the agents. We keep the record."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ai-agents",
+      "path": "/production-ready/ai-agents",
+      "title": "Make software with AI agents production ready",
+      "description": "When an AI agent acts for a person, the log names the agent and who it acted for. The customer can check that record. A sandbox key needs no account.",
+      "sections": [
+        {
+          "heading": "An agent action is still someone's action",
+          "paragraphs": [
+            "Production software with AI agents needs a line for the request, a line for an approval collected in the software, and a line for what then ran. Use the same correlation_id for those steps.",
+            "Give the agent its own actor_id. Set on_behalf_of to the person or company it acts for. If logging depends on the model remembering to call a tool, the log can miss the action that mattered."
+          ]
+        },
+        {
+          "heading": "What the customer can check",
+          "paragraphs": [
+            "The customer opens a read-only link and recomputes the chain in the browser. verify_chain reports whether every line still matches. Any later change is detectable.",
+            "Lognes does not control, approve, monitor, or judge the agent. The builder's software does that. Lognes shows what was reported."
+          ]
+        },
+        {
+          "heading": "Start",
+          "paragraphs": [
+            "See who did what. Human or AI agent. Read https://lognes.ai/llms.txt. Hosted keys are open. A sandbox test key is enough to start."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "name": "lognes-ai",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "Apache-2.0",
   "type": "module",
-  "description": "See who did what. Human or AI agent. You run the agents. We keep the record. Tamper-evident audit log for software and AI agents.",
+  "description": "Tamper-evident audit log for software and AI agents. Sandbox key, no account. Customer read-only link.",
   "keywords": [
     "tamper-evident audit log",
     "audit log",
