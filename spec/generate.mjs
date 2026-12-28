@@ -370,9 +370,13 @@ const registryServer = {
   $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   name: "ai.lognes/audit-log",
   title: "Lognes audit log",
-  description: "See who did what. Human or AI agent. Tamper-evident audit log. log_action and verify_chain. Hosted keys are open.",
+  description: "Tamper-evident audit log for software and AI agents. log_action and verify_chain.",
   version: "0.1.0",
   websiteUrl: "https://lognes.ai/docs/mcp",
+  repository: {
+    url: "https://github.com/Lognes-ai/lognes",
+    source: "github",
+  },
   remotes: [
     {
       type: "streamable-http",
@@ -456,19 +460,14 @@ class Receipt(TypedDict):
 `;
 
 const apiDocs = `import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "REST API",
-  description:
-    "Lognes REST API endpoints for logging actions and verifying the hash chain.",
-  alternates: {
-    canonical: "/docs/api",
-    types: {
-      "text/markdown": [{ url: "/docs/api.md", title: "REST API Markdown" }],
-      "text/plain": [{ url: "/llms.txt", title: "llms.txt" }],
-    },
-  },
-};
+export const metadata: Metadata = pageMeta(
+  "/docs/api",
+  "REST API",
+  "See who did what. Human or AI agent. REST API for an independent audit log: log_action and verify_chain. Hosted keys are open.",
+  "/docs/api.md",
+);
 
 const ENDPOINTS = ${JSON.stringify(
   Object.entries(spec.paths).flatMap(([path, item]) =>
@@ -545,19 +544,14 @@ export default function ApiDocsPage() {
 `;
 
 const mcpDocs = `import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "MCP tools",
-  description:
-    "Lognes MCP server for Cursor, Claude Code, and Codex: log_action and verify_chain.",
-  alternates: {
-    canonical: "/docs/mcp",
-    types: {
-      "text/markdown": [{ url: "/docs/mcp.md", title: "MCP tools Markdown" }],
-      "text/plain": [{ url: "/llms.txt", title: "llms.txt" }],
-    },
-  },
-};
+export const metadata: Metadata = pageMeta(
+  "/docs/mcp",
+  "MCP tools",
+  "See who did what. Human or AI agent. MCP server for Cursor, Claude Code, and Codex: implement an independent audit log with log_action and verify_chain. Hosted keys are open.",
+  "/docs/mcp.md",
+);
 
 export default function McpDocsPage() {
   return (
@@ -691,7 +685,8 @@ What is not in place yet:
 - A lawyer has not reviewed the privacy statement, terms, or data processing agreement yet.
 - An external security review is not in place yet.
 - The TypeScript and Python packages are not on npm or PyPI yet. Use REST or MCP until they are published.
-- The source repository is not public yet, and Lognes is not listed in the MCP Registry yet.
+- The public source is https://github.com/Lognes-ai/lognes. It contains spec/, core/, and sdk/. The server stays closed.
+- Lognes is listed in the MCP Registry as ai.lognes/audit-log.
 - Lognes.ai is a service of OneNet Holding B.V., KvK 89444833, De Nieuwe Erven 3, Unit 14991, 5431 NV Cuijk, the Netherlands.
 
 Lognes does not stop, pause, or approve an agent. It does not check a person's identity. It is not a certification and does not replace legal advice. The EU AI Act does not require Lognes, and it does not require an external party.`;
@@ -803,7 +798,7 @@ ${writing.articles.map((article) => `- [${article.title}](https://lognes.ai/writ
 - [Coding agent skill](https://lognes.ai/skill.md): steps for a coding agent
 - [Agent skill](https://lognes.ai/skills/lognes/SKILL.md): the same skill at the skills path
 - [Agent skills index](https://lognes.ai/.well-known/agent-skills/index.json): skill discovery
-- [MCP Registry file](https://lognes.ai/server.json): local registry file; Lognes is not listed in the MCP Registry yet
+- [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=ai.lognes/audit-log): listed as ai.lognes/audit-log
 - HTML copies of the same pages stay at the URLs without \`.md\`, including https://lognes.ai/trust, https://lognes.ai/status, and https://lognes.ai/writing/eu-ai-act-logging
 
 ${pricingSection}

@@ -26,3 +26,4 @@ This repository holds `spec/`, `core/`, and `sdk/`. The server stays closed.
 Licence: Apache-2.0. Copyright: OneNet Holding B.V.
 
 Docs: https://lognes.ai/docs
+MCP Registry: ai.lognes/audit-log
