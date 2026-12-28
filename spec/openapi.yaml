@@ -9,7 +9,7 @@ info:
     The API has two product calls: log_action and verify_chain.
 servers:
   - url: https://api.lognes.ai
-    description: Hosted API. Keys are not open yet.
+    description: Hosted API. Hosted keys are open.
   - url: http://localhost:8787
     description: Local development
 security:

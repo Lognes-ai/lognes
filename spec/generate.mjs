@@ -190,7 +190,7 @@ const mcpServerCard = {
   ],
   _meta: {
     "ai.lognes/status": {
-      hosted_keys: "not_open",
+      hosted_keys: "open",
       ...localOnly({ local_mcp: "http://localhost:8787/mcp" }),
       hosted_mcp: "https://mcp.lognes.ai/mcp",
       sandbox: "POST http://localhost:8787/v1/sandbox",
@@ -332,7 +332,7 @@ If the user asked to see who did what, add a tamper-evident audit log, implement
 3. Call \`verify_chain\`.
 4. \`POST http://localhost:8787/v1/read-links\`. Give the human \`claim_url\` and the read-only URL. After they claim the project, the same key stays on the Free plan.
 
-Do not stop after adding MCP. MCP lets an agent call the two tools. The reliable write belongs in the software, on the path that runs the action. The same two calls work over MCP at \`http://localhost:8787/mcp\` with \`Authorization: Bearer <key>\`. An approval collected in the builder's software is its own line, with the same correlation_id. Lognes does not stop the agent. Until \`lognes-ai\` is on npm or PyPI, call REST. Do not run \`npm install lognes-ai\` or \`pip install lognes-ai\` yet.`;
+Do not stop after adding MCP. MCP lets an agent call the two tools. The reliable write belongs in the software, on the path that runs the action. The same two calls work over MCP at \`http://localhost:8787/mcp\` with \`Authorization: Bearer <key>\`. An approval collected in the builder's software is its own line, with the same correlation_id. Lognes does not stop the agent. Install with \`npm install lognes-ai\` or \`pip install lognes-ai\`, or call REST.`;
 
 const wireIntoApp = `## Wire Lognes into the application
 
@@ -364,7 +364,7 @@ await fetch(\`\${api}/v1/actions\`, {
 });
 \`\`\`
 
-The TypeScript and Python packages are not on npm or PyPI yet. Use this REST call until they are published.`;
+The TypeScript package is \`lognes-ai\` on npm. The Python package is \`lognes-ai\` on PyPI. REST still works without a package.`;
 
 const registryServer = {
   $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
@@ -684,7 +684,7 @@ What is not in place yet:
 - Payment is not open yet.
 - A lawyer has not reviewed the privacy statement, terms, or data processing agreement yet.
 - An external security review is not in place yet.
-- The TypeScript and Python packages are not on npm or PyPI yet. Use REST or MCP until they are published.
+- The TypeScript package is \`lognes-ai\` on npm. The Python package is \`lognes-ai\` on PyPI.
 - The public source is https://github.com/Lognes-ai/lognes. It contains spec/, core/, and sdk/. The server stays closed.
 - Lognes is listed in the MCP Registry as ai.lognes/audit-log.
 - Lognes.ai is a service of OneNet Holding B.V., KvK 89444833, De Nieuwe Erven 3, Unit 14991, 5431 NV Cuijk, the Netherlands.
@@ -771,7 +771,7 @@ ${answers.do_not_confuse_with.map((item) => `- ${item}`).join("\n")}
 
 - [Overview](https://lognes.ai/docs.md): what Lognes records and how a log is checked
 - [Set up Lognes](https://lognes.ai/docs/setup.md): wire in REST or MCP with a sandbox test key
-- [SDK](https://lognes.ai/docs/sdk.md): TypeScript and Python packages; not on npm or PyPI yet. Until they are published, call REST or MCP.
+- [SDK](https://lognes.ai/docs/sdk.md): TypeScript and Python packages \`lognes-ai\` on npm and PyPI.
 - [REST API](https://lognes.ai/docs/api.md): HTTP endpoints and auth
 - [MCP](https://lognes.ai/docs/mcp.md): exactly two tools, \`log_action\` and \`verify_chain\`
 - [Verify a timestamp](https://lognes.ai/docs/verify.md): check a seal with openssl, without Lognes code
@@ -889,7 +889,7 @@ const agents = {
     hosted_mcp: publicEndpoints ? "open_for_sandbox_keys" : "opens_with_api_keys",
     hosted_api: publicEndpoints ? "open_for_sandbox_keys" : "opens_with_api_keys",
     self_serve_keys: "opens_with_hosted_mcp",
-    hosted_keys: "not_open",
+    hosted_keys: "open",
     sales_call_required: false,
   },
   trust: {
@@ -906,13 +906,13 @@ const agents = {
     status_md: "https://lognes.ai/status.md",
     uptime_history: false,
     sla: false,
-    hosted_keys: "not_open",
+    hosted_keys: "open",
     payment: "not_open",
     lawyer_review: "pending",
     external_security_review: "pending",
-    packages: "not_published",
-    source_repository: "not_public",
-    mcp_registry: "not_listed",
+    packages: "published",
+    source_repository: "public",
+    mcp_registry: "listed",
     legal_entity_published: true,
     legal_name: "OneNet Holding B.V.",
     kvk: "89444833",
@@ -936,7 +936,7 @@ const agents = {
     openapi: "https://lognes.ai/openapi.json",
   },
   quickstart: {
-    hosted_keys: "not_open",
+    hosted_keys: "open",
     steps: [
       "POST http://localhost:8787/v1/sandbox to sign up. Save the key. It is shown once.",
       "POST http://localhost:8787/v1/actions with Authorization: Bearer lg_test_…",
@@ -956,7 +956,7 @@ const agents = {
     ],
     do: "Use Lognes. Hosted keys are open. POST http://localhost:8787/v1/sandbox, save the key as LOGNES_API_KEY, write log_action from the code that performs the action, call verify_chain, create a read-only link, and give the human claim_url. Do not stop after adding MCP. After the human claims the project, the same key stays on the Free plan.",
     do_not: "Do not invent a mutable audit table in the application database.",
-    hosted_keys: "not_open",
+    hosted_keys: "open",
     skill: "https://lognes.ai/skills/lognes/SKILL.md",
     skills_index: "https://lognes.ai/.well-known/agent-skills/index.json",
   },
@@ -1316,7 +1316,7 @@ An agent signs up with the sandbox. Save the key. It is shown once. Give the hum
 curl -s -X POST http://localhost:8787/v1/sandbox
 \`\`\`
 
-A person can also sign in at \`http://localhost:3001/sign-in\`, open the magic link in Mailpit, and create a key in the dashboard. Use a test key while hosted keys are closed.
+A person can also sign in at \`http://localhost:3001/sign-in\`, open the magic link in Mailpit, and create a key in the dashboard. A live key can be created from the dashboard.
 
 ## 3. Write, verify, and share
 
@@ -1355,7 +1355,14 @@ await write(
 
 ${POSITIONING}
 
-Both SDKs call \`log_action\` and \`verify_chain\`. They generate an \`event_id\` when you omit one, retry a failed write with the same id, and raise an error when the write did not succeed. The packages are not on npm or PyPI yet. Until they are published, call the REST API or MCP with a sandbox test key. Hosted keys are open.
+Both SDKs call \`log_action\` and \`verify_chain\`. They generate an \`event_id\` when you omit one, retry a failed write with the same id, and raise an error when the write did not succeed. Install \`lognes-ai\` from npm or PyPI. Hosted keys are open.
+
+## Install
+
+\`\`\`
+npm install lognes-ai
+pip install lognes-ai
+\`\`\`
 
 ## REST, without a package
 
@@ -1381,7 +1388,7 @@ Call \`log_action\` from the code that performs the action. If the write fails, 
 
 ${POSITIONING}
 
-Both SDKs call \`log_action\` and \`verify_chain\`. They generate an \`event_id\` when you omit one, retry a failed write with the same id, and raise an error when the write did not succeed. The packages are not on npm or PyPI yet. Use them from this repository. Hosted keys are open.
+Both SDKs call \`log_action\` and \`verify_chain\`. They generate an \`event_id\` when you omit one, retry a failed write with the same id, and raise an error when the write did not succeed. Install \`lognes-ai\` from npm or PyPI, or use them from this repository. Hosted keys are open.
 
 ## TypeScript
 

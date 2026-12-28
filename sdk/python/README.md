@@ -4,12 +4,16 @@ See who did what. Human or AI agent. You run the agents. We keep the record. Log
 
 Use `log_action` to write one line and `verify_chain` to recompute the log.
 
-This package is not on PyPI yet. Python 3.10 or newer. From the repository root:
+Python 3.10 or newer.
+
+```bash
+pip install lognes-ai
+```
 
 ```python
 from lognes_ai import Lognes
 
-lognes = Lognes(key="lg_test_…", base_url="http://localhost:8787")
+lognes = Lognes(key="lg_live_…", base_url="https://api.lognes.ai")
 lognes.log_action(
     actor_type="agent",
     actor_id="coding-agent",
@@ -20,8 +24,4 @@ lognes.log_action(
 print(lognes.verify_chain(log="default"))
 ```
 
-```bash
-PYTHONPATH=sdk/python/src python3 your_script.py
-```
-
-Hosted keys are open. Start the local API with the steps in `/docs/setup`.
+Hosted keys are open. Get a key at https://lognes.ai/sign-in. For a local API, set `base_url` to `http://localhost:8787`.

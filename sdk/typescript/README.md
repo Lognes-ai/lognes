@@ -4,39 +4,33 @@ See who did what. Human or AI agent. You run the agents. We keep the record. Log
 
 Use `log_action` to write one line and `verify_chain` to recompute the log.
 
-This package is not on npm yet. From the repository root:
+```bash
+npm install lognes-ai
+```
 
 ```ts
-// example.ts
-import { Lognes } from "./sdk/typescript/src/index.ts";
+import { Lognes } from "lognes-ai";
 
 const lognes = new Lognes({
   key: process.env.LOGNES_API_KEY!,
-  baseUrl: "http://localhost:8787",
+  baseUrl: "https://api.lognes.ai",
 });
 
-async function main() {
-  await lognes.log_action({
-    actor_type: "agent",
-    actor_id: "coding-agent",
-    action: "policy.bind",
-    resource: "policy_1",
-    outcome: "executed",
-  });
-  console.log(await lognes.verify_chain({ log: "default" }));
-}
+await lognes.log_action({
+  actor_type: "agent",
+  actor_id: "coding-agent",
+  action: "policy.bind",
+  resource: "policy_1",
+  outcome: "executed",
+});
 
-void main();
+console.log(await lognes.verify_chain({ log: "default" }));
 ```
+
+The `lognes` command checks a proof bundle:
 
 ```bash
-npx tsx example.ts
+npx lognes verify bundle.json tsa-ca.crt
 ```
 
-The published package will export the same client from `lognes-ai`, and the `lognes` command will check a proof bundle:
-
-```bash
-lognes verify bundle.json tsa-ca.crt
-```
-
-Hosted keys are open. Start the local API with the steps in `/docs/setup`.
+Hosted keys are open. Get a key at https://lognes.ai/sign-in. For a local API, set `baseUrl` to `http://localhost:8787`.
