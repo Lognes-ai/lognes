@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lognes-ai"
-version = "0.1.4"
+version = "0.1.5"
 description = "Everyone can build software with AI. Lognes is the layer that keeps the record and lets a customer check it. See who did what. Customer-facing tamper-evident audit log API for apps and AI agents. Sandbox key, no account. One log per customer, with a read-only link."
 requires-python = ">=3.10"
 readme = "README.md"
