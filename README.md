@@ -26,32 +26,45 @@ curl -sS -X POST https://api.lognes.ai/v1/sandbox
 
 Save `key` as `LOGNES_API_KEY`. Save `claim_url`. The key is shown once. Do not commit it.
 
-3. Write one line from the code that performs the action. Send ids and hashes, not personal data. Use one log per customer: pass the customer's id as `log`.
+3. Write one line per customer from the code that performs the action. Send ids and hashes, not personal data. Use one log per customer: pass the customer's id as `log`. A read-only link opens one log, so each customer sees only their own lines.
 
 ```bash
 curl -sS -X POST https://api.lognes.ai/v1/actions \
   -H "Authorization: Bearer $LOGNES_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"log":"customer_184","actor_type":"agent","actor_id":"coding-agent","action":"policy.bind","resource":"policy_1","outcome":"executed"}'
+
+curl -sS -X POST https://api.lognes.ai/v1/actions \
+  -H "Authorization: Bearer $LOGNES_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"log":"customer_205","actor_type":"human","actor_id":"user_456","action":"document.delete","resource":"document_88","outcome":"executed"}'
 ```
 
-4. Recompute the log.
+4. Recompute each customer's log and confirm `intact` is true.
 
 ```bash
 curl -sS "https://api.lognes.ai/v1/chain/verify?log=customer_184" \
   -H "Authorization: Bearer $LOGNES_API_KEY"
+
+curl -sS "https://api.lognes.ai/v1/chain/verify?log=customer_205" \
+  -H "Authorization: Bearer $LOGNES_API_KEY"
 ```
 
-5. Create a read-only link for that customer's log.
+5. Create a read-only link for each customer's log.
 
 ```bash
 curl -sS -X POST https://api.lognes.ai/v1/read-links \
   -H "Authorization: Bearer $LOGNES_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"log":"customer_184"}'
+
+curl -sS -X POST https://api.lognes.ai/v1/read-links \
+  -H "Authorization: Bearer $LOGNES_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"log":"customer_205"}'
 ```
 
-6. Give the human `claim_url` from step 2 and the read-only URL from step 5. After the human opens `claim_url` and signs in, the same key stays on the Free plan, still as a test key. For real customer data, the human creates a live key in the dashboard under Keys.
+6. Give the human `claim_url` from step 2 and the two read-only URLs from step 5. After the human opens `claim_url` and signs in, the same key stays on the Free plan, still as a test key. For real customer data, the human creates a live key in the dashboard under Keys.
 
 Install `lognes-ai` from npm or PyPI, or call REST. Full instructions: https://lognes.ai/llms.txt
 

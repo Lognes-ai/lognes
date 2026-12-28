@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.lognes/audit-log",
   "title": "Lognes audit log",
-  "description": "Who did what. Customer audit log. Tamper-evident. log_action, verify_chain.",
-  "version": "0.1.1",
+  "description": "Who did what. Customer audit log. Tamper-evident. Sandbox key, no account.",
+  "version": "0.1.2",
   "websiteUrl": "https://lognes.ai/docs/mcp",
   "repository": {
     "url": "https://github.com/Lognes-ai/lognes",

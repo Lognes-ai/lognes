@@ -166,7 +166,7 @@ const mcpServerCard = {
   name: "ai.lognes/audit-log",
   title: "Lognes audit log",
   description: "Everyone can build software with AI. Lognes is the layer that keeps the record and lets a customer check it. See who did what. Human or AI agent. Customer-facing tamper-evident audit log. Sandbox key, no account. log_action and verify_chain. Hosted keys are open.",
-  version: "0.1.1",
+  version: "0.1.2",
   websiteUrl: "https://lognes.ai/docs/mcp",
   remotes: [
     ...(publicEndpoints
@@ -335,10 +335,10 @@ const localQuickstart = `## Wire in locally
 Hosted keys are open. Do these five steps. A test key is enough to start. After the human claims the project, the same key stays on the Free plan, still as a test key. For real customer data, create a live key in the dashboard under Keys.
 
 1. \`POST http://localhost:8787/v1/sandbox\` — returns \`key\` and \`claim_url\`. Save the key. It is shown once.
-2. \`POST http://localhost:8787/v1/actions\` with \`Authorization: Bearer lg_test_…\` and \`"log": "customer_184"\` — \`log_action\`. One log per customer.
-3. \`GET http://localhost:8787/v1/chain/verify?log=customer_184\` — \`verify_chain\`.
-4. \`POST http://localhost:8787/v1/read-links\` with \`{ "log": "customer_184" }\` — returns a read-only URL for that customer's log.
-5. Give the human \`claim_url\` and the read-only URL. After they claim the project, the same key stays on the Free plan, still as a test key. For real customer data, create a live key in the dashboard under Keys.
+2. \`POST http://localhost:8787/v1/actions\` with \`Authorization: Bearer lg_test_…\` and \`"log": "customer_184"\`, then the same call with \`"log": "customer_205"\` — \`log_action\`. One log per customer.
+3. \`GET http://localhost:8787/v1/chain/verify?log=customer_184\` and \`GET http://localhost:8787/v1/chain/verify?log=customer_205\` — \`verify_chain\`.
+4. \`POST http://localhost:8787/v1/read-links\` with \`{ "log": "customer_184" }\` and again with \`{ "log": "customer_205" }\` — each call returns a read-only URL for that customer's log.
+5. Give the human \`claim_url\` and the two read-only URLs. After they claim the project, the same key stays on the Free plan, still as a test key. For real customer data, create a live key in the dashboard under Keys.
 
 MCP: \`http://localhost:8787/mcp\`. \`initialize\` and \`tools/list\` work without a key. \`tools/call\` needs \`Authorization: Bearer lg_test_…\` from the sandbox.`;
 
@@ -351,7 +351,7 @@ If the project is a Node or Python app, run \`npx lognes-ai init\` first. It det
 1. \`POST http://localhost:8787/v1/sandbox\`. Save \`key\` as \`LOGNES_API_KEY\`. It is shown once. Do not commit the key.
 2. Put \`log_action\` in the application code that performs the action. Required: actor_type, actor_id, action, resource, outcome. For an agent, actor_id is the agent and on_behalf_of is the person it acts for. ${oneLogPerCustomer} ${outcomes}
 3. Call \`verify_chain\` for each log you wrote to.
-4. \`POST http://localhost:8787/v1/read-links\` with the customer's \`log\`. Give the human \`claim_url\` and the read-only URL. After they claim the project, the same key stays on the Free plan, still as a test key. For real customer data, the human creates a live key in the dashboard under Keys.
+4. \`POST http://localhost:8787/v1/read-links\` with each customer's \`log\`. Give the human \`claim_url\` and the read-only URLs. After they claim the project, the same key stays on the Free plan, still as a test key. For real customer data, the human creates a live key in the dashboard under Keys.
 
 ${whenLognesIsDown}
 
@@ -363,8 +363,8 @@ A coding agent that is asked to add an audit log must change the user's software
 
 1. Get a sandbox key with \`POST http://localhost:8787/v1/sandbox\`. Save \`key\` as \`LOGNES_API_KEY\`. Keep the base URL in \`LOGNES_API_URL\`.
 2. After the software performs an action, call \`log_action\` from that same code path. Send ids and hashes, not personal data. ${oneLogPerCustomer}
-3. Call \`verify_chain\` and confirm \`intact\` is true.
-4. Create a read-only link for that customer's log and give the human \`claim_url\` plus the read-only URL.
+3. Call \`verify_chain\` for each log you wrote to and confirm \`intact\` is true.
+4. Create a read-only link for each customer's log and give the human \`claim_url\` plus the read-only URLs.
 
 TypeScript, with \`npm install lognes-ai\`. Set \`baseUrl\`: without it the package calls \`http://localhost:8787\`.
 
@@ -376,7 +376,7 @@ const lognes = new Lognes({
   baseUrl: process.env.LOGNES_API_URL ?? "http://localhost:8787",
 });
 
-// customer_184 is this customer's own log. Their read-only link shows only this log.
+// customer_184 and customer_205 each have their own log. A read-only link opens one log.
 await lognes.log_action({
   log: "customer_184",
   actor_type: "agent",
@@ -386,7 +386,20 @@ await lognes.log_action({
   resource: "policy_2291",
   outcome: "executed",
 });
-const link = await lognes.read_link({ log: "customer_184" });
+await lognes.log_action({
+  log: "customer_205",
+  actor_type: "human",
+  actor_id: "user_456",
+  action: "document.delete",
+  resource: "document_88",
+  outcome: "executed",
+});
+console.log(await lognes.verify_chain({ log: "customer_184" }));
+console.log(await lognes.verify_chain({ log: "customer_205" }));
+const first = await lognes.read_link({ log: "customer_184" });
+const second = await lognes.read_link({ log: "customer_205" });
+console.log(first.url);
+console.log(second.url);
 \`\`\`
 
 Python, with \`pip install lognes-ai\`:
@@ -398,7 +411,12 @@ from lognes_ai import Lognes
 lognes = Lognes(key=os.environ["LOGNES_API_KEY"], base_url=os.environ.get("LOGNES_API_URL", "http://localhost:8787"))
 lognes.log_action(log="customer_184", actor_type="agent", actor_id="policy-agent", on_behalf_of="user_123",
                   action="policy.bind", resource="policy_2291", outcome="executed")
-link = lognes.read_link("customer_184")
+lognes.log_action(log="customer_205", actor_type="human", actor_id="user_456",
+                  action="document.delete", resource="document_88", outcome="executed")
+print(lognes.verify_chain(log="customer_184"))
+print(lognes.verify_chain(log="customer_205"))
+print(lognes.read_link("customer_184")["url"])
+print(lognes.read_link("customer_205")["url"])
 \`\`\`
 
 ${whenLognesIsDown} Add \`.lognes-unsent.jsonl\` to the project's \`.gitignore\`.
@@ -427,6 +445,24 @@ await fetch(\`\${api}/v1/actions\`, {
   }),
   signal: AbortSignal.timeout(5000),
 });
+
+await fetch(\`\${api}/v1/actions\`, {
+  method: "POST",
+  headers: {
+    Authorization: \`Bearer \${key}\`,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    log: "customer_205",
+    event_id: crypto.randomUUID(),
+    actor_type: "human",
+    actor_id: "user_456",
+    action: "document.delete",
+    resource: "document_88",
+    outcome: "executed",
+  }),
+  signal: AbortSignal.timeout(5000),
+});
 \`\`\`
 
 With REST, send an \`event_id\` and a timeout. When a write fails, send the same body with the same \`event_id\` again later. The same \`event_id\` writes one line.
@@ -437,8 +473,8 @@ const registryServer = {
   $schema: "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   name: "ai.lognes/audit-log",
   title: "Lognes audit log",
-  description: "Who did what. Customer audit log. Tamper-evident. log_action, verify_chain.",
-  version: "0.1.1",
+  description: "Who did what. Customer audit log. Tamper-evident. Sandbox key, no account.",
+  version: "0.1.2",
   websiteUrl: "https://lognes.ai/docs/mcp",
   repository: {
     url: "https://github.com/Lognes-ai/lognes",
@@ -1028,9 +1064,9 @@ const agents = {
     steps: [
       "POST http://localhost:8787/v1/sandbox to sign up. Save the key. It is shown once.",
       "POST http://localhost:8787/v1/actions with Authorization: Bearer lg_test_…",
-      "GET http://localhost:8787/v1/chain/verify?log=customer_184",
-      "POST http://localhost:8787/v1/read-links with { \"log\": \"customer_184\" }. One log per customer, so each customer sees only their own lines.",
-      `Give the human claim_url. After they sign in and claim the project, the same key stays on the Free plan: ${freeLimits}. It stays a test key. For real customer data the human creates a live key in the dashboard.`,
+      "GET http://localhost:8787/v1/chain/verify?log=customer_184 and GET http://localhost:8787/v1/chain/verify?log=customer_205",
+      "POST http://localhost:8787/v1/read-links with { \"log\": \"customer_184\" } and again with { \"log\": \"customer_205\" }. One log per customer, so each customer sees only their own lines.",
+      `Give the human claim_url and the two read-only URLs. After they sign in and claim the project, the same key stays on the Free plan: ${freeLimits}. It stays a test key. For real customer data the human creates a live key in the dashboard.`,
     ],
     mcp: "http://localhost:8787/mcp",
   },
@@ -1361,13 +1397,26 @@ curl -s -X POST https://api.lognes.ai/v1/actions \\
   -H "Content-Type: application/json" \\
   -d '{"log":"customer_184","actor_type":"agent","actor_id":"coding-agent","action":"policy.bind","resource":"policy_1","outcome":"executed"}'
 
+curl -s -X POST https://api.lognes.ai/v1/actions \\
+  -H "Authorization: Bearer lg_test_…" \\
+  -H "Content-Type: application/json" \\
+  -d '{"log":"customer_205","actor_type":"human","actor_id":"user_456","action":"document.delete","resource":"document_88","outcome":"executed"}'
+
 curl -s "https://api.lognes.ai/v1/chain/verify?log=customer_184" \\
+  -H "Authorization: Bearer lg_test_…"
+
+curl -s "https://api.lognes.ai/v1/chain/verify?log=customer_205" \\
   -H "Authorization: Bearer lg_test_…"
 
 curl -s -X POST https://api.lognes.ai/v1/read-links \\
   -H "Authorization: Bearer lg_test_…" \\
   -H "Content-Type: application/json" \\
   -d '{"log":"customer_184"}'
+
+curl -s -X POST https://api.lognes.ai/v1/read-links \\
+  -H "Authorization: Bearer lg_test_…" \\
+  -H "Content-Type: application/json" \\
+  -d '{"log":"customer_205"}'
 
 curl -s "https://api.lognes.ai/v1/export?log=customer_184&format=bundle" \\
   -H "Authorization: Bearer lg_test_…" \\
@@ -1429,13 +1478,26 @@ curl -s -X POST http://localhost:8787/v1/actions \\
   -H "Content-Type: application/json" \\
   -d '{"log":"customer_184","actor_type":"agent","actor_id":"coding-agent","action":"policy.bind","resource":"policy_1","outcome":"executed"}'
 
+curl -s -X POST http://localhost:8787/v1/actions \\
+  -H "Authorization: Bearer lg_test_…" \\
+  -H "Content-Type: application/json" \\
+  -d '{"log":"customer_205","actor_type":"human","actor_id":"user_456","action":"document.delete","resource":"document_88","outcome":"executed"}'
+
 curl -s "http://localhost:8787/v1/chain/verify?log=customer_184" \\
+  -H "Authorization: Bearer lg_test_…"
+
+curl -s "http://localhost:8787/v1/chain/verify?log=customer_205" \\
   -H "Authorization: Bearer lg_test_…"
 
 curl -s -X POST http://localhost:8787/v1/read-links \\
   -H "Authorization: Bearer lg_test_…" \\
   -H "Content-Type: application/json" \\
   -d '{"log":"customer_184"}'
+
+curl -s -X POST http://localhost:8787/v1/read-links \\
+  -H "Authorization: Bearer lg_test_…" \\
+  -H "Content-Type: application/json" \\
+  -d '{"log":"customer_205"}'
 
 curl -s "http://localhost:8787/v1/export?log=customer_184&format=bundle" \\
   -H "Authorization: Bearer lg_test_…" \\
@@ -1507,8 +1569,18 @@ await lognes.log_action({
   resource: "policy_1",
   outcome: "executed",
 });
+await lognes.log_action({
+  log: "customer_205",
+  actor_type: "human",
+  actor_id: "user_456",
+  action: "document.delete",
+  resource: "document_88",
+  outcome: "executed",
+});
 console.log(await lognes.verify_chain({ log: "customer_184" }));
-const link = await lognes.read_link({ log: "customer_184" });
+console.log(await lognes.verify_chain({ log: "customer_205" }));
+console.log((await lognes.read_link({ log: "customer_184" })).url);
+console.log((await lognes.read_link({ log: "customer_205" })).url);
 \`\`\`
 
 ## Python
@@ -1522,8 +1594,12 @@ from lognes_ai import Lognes
 lognes = Lognes(key=os.environ["LOGNES_API_KEY"], base_url=os.environ.get("LOGNES_API_URL", "https://api.lognes.ai"))
 lognes.log_action(log="customer_184", actor_type="agent", actor_id="coding-agent",
                   action="policy.bind", resource="policy_1", outcome="executed")
+lognes.log_action(log="customer_205", actor_type="human", actor_id="user_456",
+                  action="document.delete", resource="document_88", outcome="executed")
 print(lognes.verify_chain(log="customer_184"))
-link = lognes.read_link("customer_184")
+print(lognes.verify_chain(log="customer_205"))
+print(lognes.read_link("customer_184")["url"])
+print(lognes.read_link("customer_205")["url"])
 \`\`\`
 
 ## REST, without a package
@@ -1536,8 +1612,26 @@ curl -s -X POST https://api.lognes.ai/v1/actions \\
   -H "Content-Type: application/json" \\
   -d '{"log":"customer_184","actor_type":"agent","actor_id":"coding-agent","action":"policy.bind","resource":"policy_1","outcome":"executed"}'
 
+curl -s -X POST https://api.lognes.ai/v1/actions \\
+  -H "Authorization: Bearer lg_test_…" \\
+  -H "Content-Type: application/json" \\
+  -d '{"log":"customer_205","actor_type":"human","actor_id":"user_456","action":"document.delete","resource":"document_88","outcome":"executed"}'
+
 curl -s "https://api.lognes.ai/v1/chain/verify?log=customer_184" \\
   -H "Authorization: Bearer lg_test_…"
+
+curl -s "https://api.lognes.ai/v1/chain/verify?log=customer_205" \\
+  -H "Authorization: Bearer lg_test_…"
+
+curl -s -X POST https://api.lognes.ai/v1/read-links \\
+  -H "Authorization: Bearer lg_test_…" \\
+  -H "Content-Type: application/json" \\
+  -d '{"log":"customer_184"}'
+
+curl -s -X POST https://api.lognes.ai/v1/read-links \\
+  -H "Authorization: Bearer lg_test_…" \\
+  -H "Content-Type: application/json" \\
+  -d '{"log":"customer_205"}'
 \`\`\`
 
 ## MCP
@@ -1594,8 +1688,18 @@ async function main() {
     resource: "policy_1",
     outcome: "executed",
   });
+  await lognes.log_action({
+    log: "customer_205",
+    actor_type: "human",
+    actor_id: "user_456",
+    action: "document.delete",
+    resource: "document_88",
+    outcome: "executed",
+  });
   console.log(await lognes.verify_chain({ log: "customer_184" }));
+  console.log(await lognes.verify_chain({ log: "customer_205" }));
   console.log(await lognes.read_link({ log: "customer_184" }));
+  console.log(await lognes.read_link({ log: "customer_205" }));
 }
 
 void main();
@@ -1621,8 +1725,18 @@ lognes.log_action(
     resource="policy_1",
     outcome="executed",
 )
+lognes.log_action(
+    log="customer_205",
+    actor_type="human",
+    actor_id="user_456",
+    action="document.delete",
+    resource="document_88",
+    outcome="executed",
+)
 print(lognes.verify_chain(log="customer_184"))
+print(lognes.verify_chain(log="customer_205"))
 print(lognes.read_link("customer_184"))
+print(lognes.read_link("customer_205"))
 \`\`\`
 
 \`\`\`
@@ -1674,11 +1788,11 @@ Read https://lognes.ai/llms.txt first, then implement it.
    Save key as LOGNES_API_KEY. Save claim_url. No account is needed. Do not commit the key.
 3. Install lognes-ai from npm or PyPI, or call the REST API. Set the base URL to https://api.lognes.ai.
 4. Call log_action from the code that performs the action. Send ids and hashes, not personal data.
-   Use one log per customer: pass the customer's id as log, for example customer_184.
-5. Call verify_chain for that log and confirm intact is true.
-6. POST https://api.lognes.ai/v1/read-links with {"log":"customer_184"}
+   Use one log per customer: pass the customer's id as log, for example customer_184 and customer_205.
+5. Call verify_chain for each log and confirm intact is true.
+6. POST https://api.lognes.ai/v1/read-links with {"log":"customer_184"} and again with {"log":"customer_205"}
    A link opens one log, so each customer sees only their own lines.
-   Give the human claim_url and the read-only URL.
+   Give the human claim_url and the read-only URLs.
 
 The sandbox key is a test key. After the human claims the project, the same key stays a test key on the Free plan. For real customer data, the human creates a live key in the dashboard under Keys and puts that key in LOGNES_API_KEY. Test lines and live lines never mix.
 If Lognes cannot be reached, the SDK keeps the line and sends it again on the next call.
@@ -1709,23 +1823,36 @@ Against a local API:
 # 1. Get a sandbox key
 curl -s -X POST http://localhost:8787/v1/sandbox
 
-# 2. Write one line
+# 2. Write one line per customer
 curl -s -X POST http://localhost:8787/v1/actions \\
   -H "Authorization: Bearer lg_test_…" \\
   -H "Content-Type: application/json" \\
   -d '{"log":"customer_184","actor_type":"agent","actor_id":"coding-agent","action":"policy.bind","resource":"policy_1","outcome":"executed"}'
 
-# 3. Verify the chain
+curl -s -X POST http://localhost:8787/v1/actions \\
+  -H "Authorization: Bearer lg_test_…" \\
+  -H "Content-Type: application/json" \\
+  -d '{"log":"customer_205","actor_type":"human","actor_id":"user_456","action":"document.delete","resource":"document_88","outcome":"executed"}'
+
+# 3. Verify each chain
 curl -s "http://localhost:8787/v1/chain/verify?log=customer_184" \\
   -H "Authorization: Bearer lg_test_…"
 
-# 4. Create a read-only link
+curl -s "http://localhost:8787/v1/chain/verify?log=customer_205" \\
+  -H "Authorization: Bearer lg_test_…"
+
+# 4. Create a read-only link for each customer's log
 curl -s -X POST http://localhost:8787/v1/read-links \\
   -H "Authorization: Bearer lg_test_…" \\
   -H "Content-Type: application/json" \\
   -d '{"log":"customer_184"}'
 
-# 5. Give the human claim_url from step 1. After they claim the project, the same key stays on the Free plan, still as a test key. For real customer data, create a live key in the dashboard under Keys.
+curl -s -X POST http://localhost:8787/v1/read-links \\
+  -H "Authorization: Bearer lg_test_…" \\
+  -H "Content-Type: application/json" \\
+  -d '{"log":"customer_205"}'
+
+# 5. Give the human claim_url from step 1 and the two read-only URLs. After they claim the project, the same key stays on the Free plan, still as a test key. For real customer data, create a live key in the dashboard under Keys.
 \`\`\`
 
 Local MCP: \`http://localhost:8787/mcp\` with the same sandbox key.

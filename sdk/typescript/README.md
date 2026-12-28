@@ -51,24 +51,36 @@ await lognes.log_action({
   outcome: "executed",
   correlation_id: "policy_2291",
 });
+
+await lognes.log_action({
+  log: "customer_205",
+  actor_type: "human",
+  actor_id: "user_456",
+  action: "document.delete",
+  resource: "document_88",
+  outcome: "executed",
+});
 ```
 
 `outcome` is `requested`, `approved`, `rejected`, `denied`, `executed`, or `failed`.
 
-5. Recompute that log and confirm `intact` is true.
+5. Recompute each customer's log and confirm `intact` is true.
 
 ```ts
 console.log(await lognes.verify_chain({ log: "customer_184" }));
+console.log(await lognes.verify_chain({ log: "customer_205" }));
 ```
 
-6. Create a read-only link for that customer's log and give both URLs to the human.
+6. Create a read-only link for each customer's log and give those URLs to the human.
 
 ```ts
-const link = await lognes.read_link({ log: "customer_184" });
-console.log(link.url);
+const first = await lognes.read_link({ log: "customer_184" });
+const second = await lognes.read_link({ log: "customer_205" });
+console.log(first.url);
+console.log(second.url);
 ```
 
-Give the human `claim_url` from the sandbox and the read-only URL. The sandbox key is a test key. After the human opens `claim_url` and signs in, the project moves to the Free plan and the same key keeps working, still as a test key. For real customer data, the human creates a live key in the dashboard under Keys.
+Give the human `claim_url` from the sandbox and the read-only URLs. The sandbox key is a test key. After the human opens `claim_url` and signs in, the project moves to the Free plan and the same key keeps working, still as a test key. For real customer data, the human creates a live key in the dashboard under Keys.
 
 ## When Lognes cannot be reached
 
