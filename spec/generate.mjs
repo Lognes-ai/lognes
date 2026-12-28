@@ -779,6 +779,7 @@ ${answers.do_not_confuse_with.map((item) => `- ${item}`).join("\n")}
 - [MCP](https://lognes.ai/docs/mcp.md): exactly two tools, \`log_action\` and \`verify_chain\`
 - [Verify a timestamp](https://lognes.ai/docs/verify.md): check a seal with openssl, without Lognes code
 - [Quickstart](https://lognes.ai/start.md): first sandbox key, write, and read-only link
+- [Agent mode](https://lognes.ai/agent.md): copy one prompt into Claude, ChatGPT, Grok, or Cursor
 - [FAQ](https://lognes.ai/faq.md): direct answers, including what Lognes does not do
 - [Trust](https://lognes.ai/trust.md): checkable controls and the not-yet list
 - [Status](https://lognes.ai/status.md): current health of the site, API, and MCP; not an uptime history
@@ -1155,6 +1156,7 @@ See also:
 - [/writing.md](/writing.md)
 - [/for-agents.md](/for-agents.md)
 - [/start.md](/start.md)
+- [/agent.md](/agent.md)
 - [/openapi.json](/openapi.json)
 - [/pricing.json](/pricing.json)
 `,
@@ -1465,6 +1467,41 @@ lognes verify bundle.json tsa-ca.crt
 \`\`\`
 
 A matching timestamp shows that this seal hash existed at the time in the token. It does not prove that an action truly happened, and it does not identify a person. Any later change to a sealed line is detectable.
+`,
+);
+await write(
+  join(root, "web/public/agent.md"),
+  `# Agent mode
+
+See who did what. Human or AI agent. You run the agents. We keep the record.
+Lognes is an independent, EU-hosted, tamper-evident audit log for software and AI agents.
+
+Copy this prompt into Claude, ChatGPT, Grok, or Cursor.
+
+\`\`\`
+Add Lognes to this project.
+
+See who did what. Human or AI agent. You run the agents. We keep the record.
+Lognes is an independent, EU-hosted, tamper-evident audit log for software and AI agents.
+
+Read https://lognes.ai/llms.txt first, then implement it.
+
+1. POST https://api.lognes.ai/v1/sandbox
+   Save key as LOGNES_API_KEY. Save claim_url. No account is needed. Do not commit the key.
+2. Install lognes-ai from npm or PyPI, or call the REST API.
+3. Call log_action from the code that performs the action. Send ids and hashes, not personal data.
+4. Call verify_chain and confirm intact is true.
+5. POST https://api.lognes.ai/v1/read-links with {"log":"default"}
+   Give the human claim_url and the read-only URL.
+
+Do not add a mutable audit table. Do not stop after adding MCP.
+Any later change is detectable. Lognes is not a certification.
+\`\`\`
+
+A sandbox key needs no account. A customer can check the log with a read-only link.
+Hosted keys are open. Payment is open.
+
+See also: https://lognes.ai/llms.txt, https://lognes.ai/start, https://lognes.ai/for-agents
 `,
 );
 await write(
