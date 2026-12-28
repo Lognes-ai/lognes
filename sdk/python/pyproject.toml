@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lognes-ai"
-version = "0.1.0"
+version = "0.1.1"
 description = "See who did what. Human or AI agent. You run the agents. We keep the record. Tamper-evident audit log for software and AI agents."
 requires-python = ">=3.10"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-keywords = ["tamper-evident audit log", "audit log", "AI agent actions", "MCP", "EU", "log_action", "verify_chain"]
+keywords = ["tamper-evident audit log", "audit log", "AI agent actions", "MCP", "EU", "log_action", "verify_chain", "read-only link", "customer audit log"]
 
 [project.urls]
 Homepage = "https://lognes.ai"

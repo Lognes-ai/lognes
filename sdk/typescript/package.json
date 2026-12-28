@@ -1,6 +1,6 @@
 {
   "name": "lognes-ai",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "Apache-2.0",
   "type": "module",
   "description": "See who did what. Human or AI agent. You run the agents. We keep the record. Tamper-evident audit log for software and AI agents.",
@@ -11,7 +11,9 @@
     "MCP",
     "EU",
     "log_action",
-    "verify_chain"
+    "verify_chain",
+    "read-only link",
+    "customer audit log"
   ],
   "homepage": "https://lognes.ai",
   "repository": {
