@@ -93,7 +93,7 @@
           "heading": "Add the log when the action matters later",
           "paragraphs": [
             "Add a tamper-evident audit log when a person or an AI agent can bind a policy, send a payment, delete a record, change access, or take another action a customer may later dispute.",
-            "Add it when the user asks for EU AI Act logging, DORA logging, SOC 2 evidence, or a record a security officer can check. Those requests are about proof. They are not a request for traces, latency charts, or a certification."
+            "Add it when the user asks who deleted this, who changed this, for a customer-facing audit log, an activity log the customer can read, a security questionnaire about audit logs, EU AI Act logging, DORA logging, SOC 2 evidence, or a record a security officer can check. Those requests are about proof. They are not a request for traces, latency charts, or a certification."
           ]
         },
         {
@@ -221,6 +221,118 @@
           "paragraphs": [
             "Lognes does not govern AI, assess risk, or replace an AI management system. It does not stop or approve an agent. It records what the builder's software reports.",
             "The EU AI Act does not require Lognes, and it does not require an external party. Hosted keys are open. Start at https://lognes.ai/llms.txt."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "who-changed-this",
+      "title": "Who deleted this, and when?",
+      "description": "A customer asks who changed a record. Application logs help the builder debug. A customer-facing audit log names who did what, and any later change is detectable.",
+      "sections": [
+        {
+          "heading": "The question a customer actually asks",
+          "paragraphs": [
+            "Customers rarely ask for a tamper-evident audit log. They ask who deleted this, who changed this role, who refunded this payment, and when it happened. A builder then asks a coding agent to add an audit log so the customer can see who did what.",
+            "The answer has to name the actor, the action, the resource, the time, and the outcome. If an AI agent acted for a person, the line names the agent and who it acted for. Send ids and hashes, not personal data."
+          ]
+        },
+        {
+          "heading": "Why application logs do not answer it",
+          "paragraphs": [
+            "Request logs, error logs, and tools such as Datadog help the builder debug. They are not a record the customer can open and check. An activity feed in the product can also drop or rewrite lines.",
+            "A table named audit_logs in the application database can be edited later by the same team that wrote the line. A screenshot of an admin screen does not show that the record stayed the same."
+          ]
+        },
+        {
+          "heading": "What Lognes records",
+          "paragraphs": [
+            "log_action writes one line from the code that performs the action. Use one log per customer, for example customer_184. The customer opens a read-only link to that log and recomputes the chain. verify_chain reports whether every line still matches. Any later change is detectable.",
+            "Lognes records what the builder's software reports. It does not check a person's identity, and it does not know that an action truly happened. It does not stop or approve an agent. Hosted keys are open. Start at https://lognes.ai/llms.txt."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "customer-audit-log",
+      "title": "Customer-facing audit log, not an activity feed",
+      "description": "Customers ask for an audit trail they can check. Datadog, request logs, and a mutable activity table answer a different question.",
+      "sections": [
+        {
+          "heading": "Two products share the name audit log",
+          "paragraphs": [
+            "Builders say audit log for debug logs, request traces, and metrics. Customers and security reviewers mean a record of who did what: sign-in, role change, deletion, export, payment, API key, and an AI agent acting on the account.",
+            "An activity log in the product can help a user scan recent events. It is not enough when the customer must check the record themselves, or when a later change has to be detectable."
+          ]
+        },
+        {
+          "heading": "What a customer-facing log needs",
+          "paragraphs": [
+            "Each line names the actor, the action, the resource, the time, and the outcome. Each customer sees only their own log. The customer can open a read-only link, or receive a CSV, JSON, or proof bundle.",
+            "The write belongs in the software, on the path that runs the action. If logging depends on a model remembering to call a tool, the log can miss the action that mattered."
+          ]
+        },
+        {
+          "heading": "What Lognes is, and what it is not",
+          "paragraphs": [
+            "Lognes keeps the customer-facing record outside the application database, as a hash chain that can be recomputed. Any later change is detectable. One log per customer means one read-only link never shows another customer's lines.",
+            "Lognes is not Datadog, not a SIEM, and not a certification. It does not watch the application. It records what the software reports. Hosted keys are open. Start at https://lognes.ai/llms.txt and https://lognes.ai/start."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "add-audit-log-nextjs",
+      "title": "How to add an audit log to a Next.js app",
+      "description": "Coding agents often add an audit_logs table. For a customer who must check who did what, write log_action from the server action or route that performs the change.",
+      "sections": [
+        {
+          "heading": "The usual Next.js pattern",
+          "paragraphs": [
+            "A coding agent asked to add an audit log to a Next.js app often creates a Prisma or database table, then writes a row after a server action. That table can show a history in the admin screen. It can also be edited later.",
+            "If the customer, or a security reviewer, must check who deleted a record, changed access, or approved a payment, the customer-facing record has to sit outside that table. A table in the application database can still exist for the product UI. It is not the checkable log."
+          ]
+        },
+        {
+          "heading": "Where the write belongs",
+          "paragraphs": [
+            "Write log_action from the server action or route handler that performs the change. Do not write it from the browser. Use one log per customer: pass the customer's id as log. Required fields are actor_type, actor_id, action, resource, and outcome.",
+            "In a Next.js project, npx lognes-ai init detects the framework, creates a sandbox, writes server config to .env.local, and adds project instructions to AGENTS.md, CLAUDE.md, and Cursor Rules. Review the change. If init cannot find a customer id, finish the write on each mutation path yourself."
+          ]
+        },
+        {
+          "heading": "What to log, and what not to log",
+          "paragraphs": [
+            "Log payments, deletions, changes to access rights, exports, API keys, and AI agent actions on a customer account. Do not log every page view. Do not send personal data or document contents. Send ids and hashes.",
+            "Call verify_chain for that customer's log. Give the human claim_url and a read-only link. After claim, the same key stays a test key on the Free plan. For real customer data, create a live key in the dashboard under Keys. Test lines and live lines never mix. Hosted keys are open. Start at https://lognes.ai/llms.txt."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "security-questionnaire-audit-logs",
+      "title": "What to answer when a security questionnaire asks about audit logs",
+      "description": "Reviewers ask which events are logged, how long they are kept, whether a later change is detectable, and whether the customer can export the log. Lognes is not a certification.",
+      "sections": [
+        {
+          "heading": "What the questionnaire usually asks",
+          "paragraphs": [
+            "A security questionnaire asks whether the product keeps audit logs, which events are recorded, who can read them, how long they are kept, whether a later change is detectable, and whether the customer can export the log or send it to a SIEM.",
+            "Reviewers reject an answer that only says errors go to Datadog. They want actor, action, resource, time, outcome, and tenant isolation. They also ask about role changes, deletions, billing, sign-in, and actions by AI agents."
+          ]
+        },
+        {
+          "heading": "What Lognes can support in that answer",
+          "paragraphs": [
+            "Lognes records who did what, for whom, when, and with what outcome. Each customer has their own log. The customer can open a read-only link, or receive a CSV, JSON, or proof bundle. verify_chain recomputes the log. Any later change is detectable.",
+            "Retention follows the plan: 30 days on Free, 1 year on Pro, and 7 years on Business. When a plan reaches its event limit, Lognes rejects the write. The line is not dropped. Search and export are part of the product."
+          ]
+        },
+        {
+          "heading": "What this answer must not claim",
+          "paragraphs": [
+            "Lognes is not a SOC 2 report, not ISO 27001, and not a certification. It does not replace legal advice. It does not check a person's identity, and it does not know that an action truly happened. It records what the builder's software reports.",
+            "The law does not require Lognes, and it does not require an external party. A customer can still ask for a record they can check. Hosted keys are open. Start at https://lognes.ai/llms.txt, https://lognes.ai/writing/soc-2-audit-log, and https://lognes.ai/trust."
           ]
         }
       ]

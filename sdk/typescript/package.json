@@ -1,21 +1,26 @@
 {
   "name": "lognes-ai",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Everyone can build software with AI. Lognes is the layer that keeps the record and lets a customer check it. Tamper-evident audit log API for apps and AI agents. Sandbox key, no account. One log per customer, with a read-only link.",
+  "description": "Everyone can build software with AI. Lognes is the layer that keeps the record and lets a customer check it. See who did what. Customer-facing tamper-evident audit log API for apps and AI agents. Sandbox key, no account. One log per customer, with a read-only link.",
   "keywords": [
     "tamper-evident audit log",
     "audit log",
+    "audit trail",
+    "activity log",
+    "customer audit log",
+    "customer-facing audit log",
+    "who did what",
     "AI agent actions",
     "MCP",
     "EU",
     "log_action",
     "verify_chain",
     "read-only link",
-    "customer audit log",
-    "audit trail",
-    "audit log API"
+    "audit log API",
+    "Next.js audit log",
+    "security questionnaire"
   ],
   "homepage": "https://lognes.ai",
   "repository": {
@@ -29,7 +34,8 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "lognes": "./dist/cli.js"
+    "lognes": "./dist/cli.js",
+    "lognes-ai": "./dist/cli.js"
   },
   "exports": {
     ".": {

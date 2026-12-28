@@ -10,6 +10,7 @@ import {
   verifyEvents,
   type StoredEvent,
 } from "@lognes/core";
+import { parseInitArgs, runInit, runInstructions } from "./init/run";
 
 const execFileAsync = promisify(execFile);
 
@@ -26,12 +27,7 @@ async function verifyTimestamp(hash: string, token: string, caFile?: string) {
   }
 }
 
-async function main() {
-  const [, , command, file, caFile] = process.argv;
-  if (command !== "verify" || !file) {
-    console.error("Usage: lognes verify <bundle.json> [tsa-ca.crt]");
-    process.exit(2);
-  }
+async function verifyBundle(file: string, caFile?: string) {
   const bundle = JSON.parse(await readFile(file, "utf8")) as {
     log: string;
     log_id: string;
@@ -103,6 +99,25 @@ async function main() {
       2,
     ),
   );
+}
+
+async function main() {
+  const [, , command, file, caFile] = process.argv;
+  if (command === "init") {
+    await runInit(parseInitArgs(process.argv.slice(3)));
+    return;
+  }
+  if (command === "instructions") {
+    await runInstructions({ dir: parseInitArgs(process.argv.slice(3)).dir });
+    return;
+  }
+  if (command !== "verify" || !file) {
+    console.error("Usage: lognes verify <bundle.json> [tsa-ca.crt]");
+    console.error("Usage: lognes-ai init [--dir path] [--api-url url] [--framework name] [--yes] [--skip-install]");
+    console.error("Usage: lognes-ai instructions [--dir path]");
+    process.exit(2);
+  }
+  await verifyBundle(file, caFile);
 }
 
 await main();

@@ -31,7 +31,7 @@
         {
           "heading": "How a coding agent wires this in",
           "paragraphs": [
-            "Read https://lognes.ai/llms.txt. POST https://api.lognes.ai/v1/sandbox. Save the key as LOGNES_API_KEY. Install lognes-ai from npm or PyPI, or call REST. Write log_action from the code that performs the action. Call verify_chain. Create a read-only link. Give the human claim_url and the read-only URL.",
+            "Read https://lognes.ai/llms.txt. Run npx lognes-ai init, or POST https://api.lognes.ai/v1/sandbox. Save the key as LOGNES_API_KEY. Install lognes-ai from npm or PyPI, or call REST. Write log_action from the code that performs the action. Call verify_chain. Create a read-only link. Give the human claim_url and the read-only URL.",
             "Do not stop after adding MCP. MCP lets an agent call the two tools. The reliable write belongs in the software, on the path that runs the action. Hosted keys are open."
           ]
         },
