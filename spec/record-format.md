@@ -116,7 +116,7 @@ The worker signs the 32 bytes of `seal_hash` with ES256: ECDSA on the P-256 curv
 
 The timestamp is an RFC 3161 token over `seal_hash`.
 
-A seal is written every hour, even when no log changed. Each seal stores the hash of the previous seal. Production timestamps stay off until the first real customer. Until then the production worker writes no new seal. Existing seals stay verifiable.
+A seal is written every hour, even when no log changed. Each seal stores the hash of the previous seal. Existing seals stay verifiable.
 
 ## 7. Recorded and sealed
 

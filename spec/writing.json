@@ -184,7 +184,7 @@
         {
           "heading": "What Lognes records",
           "paragraphs": [
-            "Each line holds the hash of the one before it. verify_chain recomputes the log. Any later change is detectable. Hourly seals with an EU qualified timestamp in France start when the first real customer uses Lognes.",
+            "Each line holds the hash of the one before it. verify_chain recomputes the log. Any later change is detectable. Qualified timestamps are built into Lognes.",
             "The builder still decides which actions the software reports. Lognes does not watch the application, and it does not collect network traffic or physical access logs. It records what the software writes with log_action."
           ]
         },

@@ -782,7 +782,7 @@ An agent can check these facts. Do not take them from marketing copy alone.
 - A log belongs to one project and one mode. Test lines and live lines never mix. A read-only link opens one whole log. Use one log per customer.
 - A customer can open a read-only link and recompute the chain in the browser. An exported proof bundle can be checked offline. A timestamp can be checked with openssl, without Lognes code. See [Verify a timestamp](https://lognes.ai/docs/verify.md).
 - The production seal key is ECDSA P-256. Public keys: https://lognes.ai/.well-known/lognes-keys.json
-- Hourly seals with an EU qualified timestamp in France start when the first real customer uses Lognes. Until then a line is recorded and the hash chain can be checked. A seal that already exists can still be checked with openssl, without Lognes code. Seal copies are written once to storage that refuses overwrite and delete for the retention period.
+- Qualified timestamps are built into Lognes. Hourly seals use an EU qualified timestamp in France. A line is recorded and the hash chain can be checked. A seal that already exists can still be checked with openssl, without Lognes code. Seal copies are written once to storage that refuses overwrite and delete for the retention period.
 - The public site, API, and sandbox run on Scaleway in the Netherlands. The database is managed PostgreSQL in Amsterdam.
 - API keys are shown once and stored only as a SHA-256 hash. Read-only link tokens are stored only as a hash.
 - Send ids and hashes, not personal data.
@@ -804,7 +804,6 @@ What is not in place yet:
 
 - A lawyer has not reviewed the privacy statement, terms, or data processing agreement yet.
 - An external security review is not in place yet.
-- Hourly seals with an EU qualified timestamp in France start when the first real customer uses Lognes.
 
 Lognes does not stop, pause, or approve an agent. It does not check a person's identity. It is not a certification and does not replace legal advice. The EU AI Act does not require Lognes, and it does not require an external party.`;
 
@@ -1021,7 +1020,7 @@ const agents = {
     verify: "A customer can open a read-only link and recompute the chain. An exported proof bundle can be checked offline. A timestamp can be checked with openssl.",
     public_keys: "https://lognes.ai/.well-known/lognes-keys.json",
     seal_key: "ECDSA P-256",
-    timestamp: "EU qualified timestamp in France starts when the first real customer uses Lognes",
+    timestamp: "Qualified timestamps are built into Lognes. EU qualified timestamp in France",
     hosting: "Scaleway, Netherlands",
     keys_stored: "SHA-256 hash; shown once",
     send: "ids and hashes, not personal data",
@@ -1986,7 +1985,7 @@ The production database is backed up. A restore is tested into a separate databa
 
 The public source is https://github.com/Lognes-ai/lognes. It contains spec/, core/, and sdk/. The server stays closed.
 
-This local site runs on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. Hourly seals with an EU qualified timestamp in France start when the first real customer uses Lognes. Until then a line is recorded and the hash chain can be checked. A seal that already exists can still be checked. An external security review is not in place yet. Hosted keys are open.
+This local site runs on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. Qualified timestamps are built into Lognes. Hourly seals use an EU qualified timestamp in France. A line is recorded and the hash chain can be checked. A seal that already exists can still be checked. An external security review is not in place yet. Hosted keys are open.
 
 The status page at https://lognes.ai/status checks whether the site, API, and MCP answer now. There is no public uptime history yet, and no service-level agreement.
 
@@ -2153,8 +2152,8 @@ const inCountry = hostCountry === "Netherlands" ? "the Netherlands" : hostCountr
 const LEGAL = {
   updated: ["28 December 2026", "28 December 2026"],
   privacyWhere: [
-    "This local site and API run on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The database is Scaleway managed PostgreSQL in Amsterdam. Seal copies go to Scaleway Object Storage in Amsterdam. The seal key is in Scaleway Key Manager in Paris. Email sending uses Scaleway Transactional Email in Paris. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. Certigna in France timestamps each seal and receives only the seal hash once the first real customer uses Lognes. Until then Certigna receives nothing. Stripe processes payment data for paid plans and does not receive audit lines.",
-    `The public site, API, and sandbox run on ${hostProvider} in ${inCountry}. The database is ${hostProvider} managed PostgreSQL in Amsterdam. Seal copies go to ${hostProvider} Object Storage in Amsterdam. The seal key is in ${hostProvider} Key Manager in Paris. Email sending uses ${hostProvider} Transactional Email in Paris. ${hostProvider} hosts the service. Certigna in France timestamps each seal and receives only the seal hash once the first real customer uses Lognes. Until then Certigna receives nothing. Stripe processes payment data for paid plans and does not receive audit lines. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp.`,
+    "This local site and API run on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The database is Scaleway managed PostgreSQL in Amsterdam. Seal copies go to Scaleway Object Storage in Amsterdam. The seal key is in Scaleway Key Manager in Paris. Email sending uses Scaleway Transactional Email in Paris. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. Certigna in France timestamps each seal and receives only the seal hash. Stripe processes payment data for paid plans and does not receive audit lines.",
+    `The public site, API, and sandbox run on ${hostProvider} in ${inCountry}. The database is ${hostProvider} managed PostgreSQL in Amsterdam. Seal copies go to ${hostProvider} Object Storage in Amsterdam. The seal key is in ${hostProvider} Key Manager in Paris. Email sending uses ${hostProvider} Transactional Email in Paris. ${hostProvider} hosts the service. Certigna in France timestamps each seal and receives only the seal hash. Stripe processes payment data for paid plans and does not receive audit lines. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp.`,
   ],
   privacyMagicLink: [
     "A magic link is written to a local log on the machine that runs the API.",
@@ -2165,8 +2164,8 @@ const LEGAL = {
     "The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp.",
   ],
   dpaSubprocessors: [
-    "Scaleway hosts the public site, API, sandbox, managed PostgreSQL, and seal storage in the Netherlands. The seal key is in Scaleway Key Manager in Paris. Email sending uses Scaleway Transactional Email in Paris. Certigna in France timestamps each seal and receives only the seal hash once the first real customer uses Lognes. Until then Certigna receives nothing. Stripe processes payment data for paid plans and does not receive audit lines. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. This local build does not send customer data to those services.",
-    `${hostProvider} hosts the public site, API, sandbox, managed PostgreSQL, and seal storage in ${inCountry}. The seal key is in ${hostProvider} Key Manager in Paris. Email sending uses ${hostProvider} Transactional Email in Paris. Certigna in France timestamps each seal and receives only the seal hash once the first real customer uses Lognes. Until then Certigna receives nothing. Stripe processes payment data for paid plans and does not receive audit lines. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp.`,
+    "Scaleway hosts the public site, API, sandbox, managed PostgreSQL, and seal storage in the Netherlands. The seal key is in Scaleway Key Manager in Paris. Email sending uses Scaleway Transactional Email in Paris. Certigna in France timestamps each seal and receives only the seal hash. Stripe processes payment data for paid plans and does not receive audit lines. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. This local build does not send customer data to those services.",
+    `${hostProvider} hosts the public site, API, sandbox, managed PostgreSQL, and seal storage in ${inCountry}. The seal key is in ${hostProvider} Key Manager in Paris. Email sending uses ${hostProvider} Transactional Email in Paris. Certigna in France timestamps each seal and receives only the seal hash. Stripe processes payment data for paid plans and does not receive audit lines. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp.`,
   ],
   termsStatus: [
     "The public site, docs, sandbox, and hosted Free plan are available. This local build is for development. Hosted keys are open. Payment is open. A company can stay on Free, or pay for Pro or Business from the dashboard.",
@@ -2177,8 +2176,8 @@ const LEGAL = {
     "Hosted keys are open. Payment is open. There is no service-level agreement and no uptime promise. Free has no uptime credit. The status page shows whether the site, API, and MCP answer now. Do not send personal data or production records to the sandbox. A lawyer has not reviewed these terms yet.",
   ],
   trustHosting: [
-    "This local site runs on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The site is at https://lognes.ai. Hourly seals with an EU qualified timestamp in France start when the first real customer uses Lognes. Until then a line is recorded and the hash chain can be checked. A seal that already exists can still be checked.",
-    `The public site, API, and sandbox run on ${hostProvider} in ${inCountry}. The database is managed PostgreSQL in Amsterdam. The site is at https://lognes.ai. Hourly seals with an EU qualified timestamp in France start when the first real customer uses Lognes. Until then a line is recorded and the hash chain can be checked. A seal that already exists can still be checked.`,
+    "This local site runs on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The site is at https://lognes.ai. Qualified timestamps are built into Lognes. Hourly seals use an EU qualified timestamp in France. A line is recorded and the hash chain can be checked. A seal that already exists can still be checked.",
+    `The public site, API, and sandbox run on ${hostProvider} in ${inCountry}. The database is managed PostgreSQL in Amsterdam. The site is at https://lognes.ai. Qualified timestamps are built into Lognes. Hourly seals use an EU qualified timestamp in France. A line is recorded and the hash chain can be checked. A seal that already exists can still be checked.`,
   ],
 };
 const legal = (key) => LEGAL[key][publicEndpoints ? 1 : 0];
@@ -2225,8 +2224,8 @@ export const deployment: {
 // The Markdown copies are written by hand for the local build. Every sentence
 // must be present, so a copy that drifts from the page fails here.
 const trustMdHosting = [
-  "This local site runs on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. Hourly seals with an EU qualified timestamp in France start when the first real customer uses Lognes. Until then a line is recorded and the hash chain can be checked. A seal that already exists can still be checked. An external security review is not in place yet.",
-  `The public site, API, and sandbox run on ${hostProvider} in ${inCountry}. The database is managed PostgreSQL in Amsterdam. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. Hourly seals with an EU qualified timestamp in France start when the first real customer uses Lognes. Until then a line is recorded and the hash chain can be checked. A seal that already exists can still be checked. An external security review is not in place yet.`,
+  "This local site runs on this machine. The public site, API, and sandbox run on Scaleway in the Netherlands. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. Qualified timestamps are built into Lognes. Hourly seals use an EU qualified timestamp in France. A line is recorded and the hash chain can be checked. A seal that already exists can still be checked. An external security review is not in place yet.",
+  `The public site, API, and sandbox run on ${hostProvider} in ${inCountry}. The database is managed PostgreSQL in Amsterdam. The site is at https://lognes.ai, the API at https://api.lognes.ai, and MCP at https://mcp.lognes.ai/mcp. Qualified timestamps are built into Lognes. Hourly seals use an EU qualified timestamp in France. A line is recorded and the hash chain can be checked. A seal that already exists can still be checked. An external security review is not in place yet.`,
 ];
 const MARKDOWN_COPIES = {
   "privacy.md": [LEGAL.updated, LEGAL.privacyWhere, LEGAL.privacyMagicLink, LEGAL.privacyRetentionHost],
